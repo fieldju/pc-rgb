@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PC lighting themes on Linux</title>
+<meta name="claude:search" content="A technical report on how one Linux desktop manages all of its RGB lights and ten small screens as named themes. It explains which parts are open source (lianli-linux, OpenRGB) and which were written in-house (a Claude Code skill, the rgb-theme command, the RGB Studio web app), with architecture diagrams, the theme file format, a theme gallery, fan curves, gotchas and install steps. Also called an RGB setup write-up or lighting architecture overview.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column (max 46rem) with figures allowed to run wider (60rem); two meaning-carrying hues: pink = ours, teal = open source. */
+:root{
+  --bg:#f7f6fa; --surface:#ffffff; --ink:#1d1a26; --muted:#625c72; --line:#dcd8e6;
+  --ours:#c2186f; --ours-bg:#fde7f2; --oss:#0b7c78; --oss-bg:#dff4f2; --hw-bg:#eeecf4;
+  --code-bg:#efedf5;
+  --display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15131c; --surface:#1e1b28; --ink:#ece9f4; --muted:#a39db5; --line:#353044;
+    --ours:#ff6fb5; --ours-bg:#3a1630; --oss:#4fd1c8; --oss-bg:#11363a; --hw-bg:#262232;
+    --code-bg:#221f2d; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15131c; --surface:#1e1b28; --ink:#ece9f4; --muted:#a39db5; --line:#353044;
+  --ours:#ff6fb5; --ours-bg:#3a1630; --oss:#4fd1c8; --oss-bg:#11363a; --hw-bg:#262232;
+  --code-bg:#221f2d; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+main{max-width:62rem;margin:0 auto;padding:2.5rem 1.25rem 5rem;display:flex;flex-direction:column;gap:3.5rem}
+section{display:flex;flex-direction:column;gap:1rem}
+section>*, header>*{margin:0}
+.col{max-width:46rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.6rem;font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:500}
+p,li{max-width:46rem}
+a{color:var(--ours)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ours);outline-offset:2px}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--code-bg);padding:.1em .35em;border-radius:4px}
+pre{background:var(--code-bg);padding:1rem;border-radius:8px;overflow-x:auto;margin:0;line-height:1.5;border:1px solid var(--line)}
+pre code{background:none;padding:0;font-size:1em}
+header{display:flex;flex-direction:column;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:2rem}
+.kicker{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.lede{font-size:1.15rem;max-width:46rem}
+.muted{color:var(--muted)}
+.tag{display:inline-block;font:500 .72rem/1 var(--mono);padding:.3em .55em;border-radius:99px;border:1px solid;white-space:nowrap}
+.tag.ours{color:var(--ours);background:var(--ours-bg);border-color:var(--ours)}
+.tag.oss{color:var(--oss);background:var(--oss-bg);border-color:var(--oss)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.75rem;max-width:46rem}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.75rem .9rem}
+.facts b{display:block;font:700 1.5rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.facts span{font-size:.85rem;color:var(--muted)}
+figure{margin:0;display:flex;flex-direction:column;gap:.6rem}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem}
+svg{display:block;max-width:100%;height:auto;color:var(--ink);font-family:var(--body)}
+.scroll svg{min-width:640px}
+figcaption{font-size:.88rem;color:var(--muted);max-width:46rem}
+svg text{fill:currentColor;font-size:13px}
+svg .t-b{font-weight:600}
+svg .t-s{font-size:11.5px;fill:var(--muted)}
+svg .b-ours{fill:var(--ours-bg);stroke:var(--ours);stroke-width:1.5}
+svg .b-oss{fill:var(--oss-bg);stroke:var(--oss);stroke-width:1.5}
+svg .b-hw{fill:var(--hw-bg);stroke:var(--muted);stroke-width:1}
+svg .b-data{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+svg .ln{stroke:currentColor;stroke-width:1.3;fill:none}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .s-ours{stroke:var(--ours);stroke-width:2.5;fill:none}
+svg .s-oss{stroke:var(--oss);stroke-width:2.5;fill:none}
+svg .f-ours{fill:var(--ours)} svg .f-oss{fill:var(--oss)}
+svg .blocked{stroke:var(--ours);stroke-width:1.5;stroke-dasharray:4 3;fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.85rem;color:var(--muted);align-items:center}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .75rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+ol.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;counter-reset:s;max-width:46rem}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:.75rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem}
+ol.steps li::before{content:counter(s);font:700 1.1rem var(--display);color:var(--ours);font-variant-numeric:tabular-nums}
+ol.steps b{font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.9rem}
+.theme{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.strip{display:flex;height:2.6rem;background:#000;padding:.5rem;gap:3px}
+.strip i{flex:1;border-radius:2px}
+.theme div.b{padding:.7rem .9rem .9rem;display:flex;flex-direction:column;gap:.25rem}
+.theme p{margin:0;font-size:.88rem;color:var(--muted)}
+.theme code{align-self:flex-start;font-size:.75rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.25rem}
+.two>div{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.two p,.two ul{margin:0}
+ul{padding-left:1.2rem;margin:0;display:flex;flex-direction:column;gap:.4rem}
+.cmd{position:relative}
+.cmd button{position:absolute;top:.5rem;right:.5rem;font:500 .75rem var(--mono);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.3rem .6rem;cursor:pointer}
+.cmd button:hover{border-color:var(--ours)}
+.gotchas{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.9rem}
+.gotchas div{border-left:3px solid var(--ours);background:var(--surface);padding:.7rem .9rem;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:.3rem}
+.gotchas p{margin:0;font-size:.92rem}
+.gotchas b{font-weight:600}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1.25rem}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <span class="kicker">fieldju-desktop · CachyOS · set up December 2026</span>
+  <h1>How this PC runs its lights and screens</h1>
+  <p class="lede">Every light and every little screen in the case belongs to a named <strong>theme</strong>. One command, one click, or one sentence to Claude switches all of it. Two open source projects talk to the hardware. Everything above them is ours: a Claude Code skill, a small CLI, and a local web app that can also build new themes by itself.</p>
+  <div class="facts">
+    <div><b>10</b><span>screens: 8 fan LCDs, pump, 8.8" wide</span></div>
+    <div><b>8</b><span>LCD fans on 3 chains</span></div>
+    <div><b>11</b><span>saved themes</span></div>
+    <div><b>~25 s</b><span>full switch, incl. screen restart</span></div>
+  </div>
+  <p class="muted">Code, skill, services and notes: <a href="https://github.com/fieldju/pc-rgb">github.com/fieldju/pc-rgb</a></p>
+</header>
+
+<section>
+  <h2>The whole thing in one picture</h2>
+  <p>There are three ways in, and they all end in the same script. That is the main design choice: <code>rgb-theme</code> is the only thing that changes the PC, so the app, the terminal and Claude behave identically and share one lock.</p>
+  <div class="legend"><span class="tag ours">ours</span> written for this PC <span class="tag oss">open source</span> installed from packages <span>dashed = files on disk</span></div>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 920 600" role="img" aria-label="Architecture: Claude Code with the rgb-themes skill, the RGB Studio web app and a login service all call the rgb-theme script. It reads theme files, then drives the lianli daemon over a Unix socket and OpenRGB through its command line. Those two reach the hardware.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <!-- row 1 -->
+      <rect class="b-ours" x="20" y="20" width="190" height="72" rx="8"/>
+      <text class="t-b" x="115" y="50" text-anchor="middle">Claude Code</text>
+      <text class="t-s" x="115" y="70" text-anchor="middle">+ rgb-themes skill</text>
+      <rect class="b-ours" x="235" y="20" width="190" height="72" rx="8"/>
+      <text class="t-b" x="330" y="50" text-anchor="middle">RGB Studio</text>
+      <text class="t-s" x="330" y="70" text-anchor="middle">web app, 127.0.0.1:7777</text>
+      <rect class="b-ours" x="450" y="20" width="190" height="72" rx="8"/>
+      <text class="t-b" x="545" y="50" text-anchor="middle">ram-rgb.service</text>
+      <text class="t-s" x="545" y="70" text-anchor="middle">systemd user unit, at login</text>
+      <!-- arrows row1 -> row2 -->
+      <line class="ln" x1="115" y1="92" x2="115" y2="176" marker-end="url(#ar)"/>
+      <text class="t-s" x="123" y="138">runs</text>
+      <line class="ln" x1="330" y1="92" x2="330" y2="176" marker-end="url(#ar)"/>
+      <text class="t-s" x="338" y="138">imports as a module</text>
+      <line class="ln" x1="545" y1="92" x2="545" y2="176" marker-end="url(#ar)"/>
+      <text class="t-s" x="553" y="138">openrgb only</text>
+      <!-- row 2 -->
+      <rect class="b-ours" x="20" y="180" width="620" height="80" rx="8"/>
+      <text class="t-b" x="330" y="214" text-anchor="middle">rgb-theme</text>
+      <text class="t-s" x="330" y="236" text-anchor="middle">list · show · save · apply · openrgb — one hardware lock for everyone</text>
+      <rect class="b-data" x="690" y="180" width="210" height="80" rx="8"/>
+      <text class="t-b" x="795" y="208" text-anchor="middle">Theme files</text>
+      <text class="t-s" x="795" y="228" text-anchor="middle">~/.config/rgb-themes/</text>
+      <text class="t-s" x="795" y="244" text-anchor="middle">themes/NAME.json, active</text>
+      <line class="ln" x1="640" y1="220" x2="686" y2="220" marker-end="url(#ar)" marker-start="url(#ar)"/>
+      <rect class="b-data" x="690" y="350" width="210" height="80" rx="8"/>
+      <text class="t-b" x="795" y="378" text-anchor="middle">Clips and stills</text>
+      <text class="t-s" x="795" y="398" text-anchor="middle">~/Pictures/NAME/</text>
+      <text class="t-s" x="795" y="414" text-anchor="middle">mp4, png, gif at panel size</text>
+      <line class="ln" x1="795" y1="260" x2="795" y2="346" marker-end="url(#ar)"/>
+      <text class="t-s" x="803" y="308">paths point to</text>
+      <!-- arrows row2 -> row3 -->
+      <line class="ln" x1="170" y1="260" x2="170" y2="346" marker-end="url(#ar)"/>
+      <text class="t-s" x="178" y="300">GetConfig / SetConfig</text>
+      <text class="t-s" x="178" y="316">JSON over Unix socket</text>
+      <line class="ln" x1="410" y1="260" x2="410" y2="346" marker-end="url(#ar)"/>
+      <text class="t-s" x="418" y="308">systemd-run</text>
+      <line class="ln" x1="570" y1="260" x2="570" y2="346" marker-end="url(#ar)"/>
+      <text class="t-s" x="578" y="308">CLI call</text>
+      <!-- row 3 -->
+      <rect class="b-oss" x="20" y="350" width="300" height="80" rx="8"/>
+      <text class="t-b" x="170" y="384" text-anchor="middle">lianli-daemon</text>
+      <text class="t-s" x="170" y="406" text-anchor="middle">lianli-linux 1.4.0, user service</text>
+      <rect class="b-ours" x="345" y="350" width="130" height="80" rx="8"/>
+      <text class="t-b" x="410" y="384" text-anchor="middle">lcd_reboot.py</text>
+      <text class="t-s" x="410" y="406" text-anchor="middle">pyusb</text>
+      <rect class="b-oss" x="500" y="350" width="140" height="80" rx="8"/>
+      <text class="t-b" x="570" y="384" text-anchor="middle">OpenRGB</text>
+      <text class="t-s" x="570" y="406" text-anchor="middle">1.1, no server</text>
+      <!-- arrows row3 -> row4 -->
+      <line class="ln" x1="170" y1="430" x2="170" y2="506" marker-end="url(#ar)"/>
+      <text class="t-s" x="178" y="472">USB HID + 2.4 GHz dongle</text>
+      <line class="ln" x1="410" y1="430" x2="410" y2="506" marker-end="url(#ar)"/>
+      <text class="t-s" x="418" y="472">0x17</text>
+      <line class="ln" x1="570" y1="430" x2="570" y2="506" marker-end="url(#ar)"/>
+      <text class="t-s" x="578" y="472">I2C / USB</text>
+      <!-- row 4 -->
+      <rect class="b-hw" x="20" y="510" width="455" height="72" rx="8"/>
+      <text class="t-b" x="247" y="540" text-anchor="middle">Lian Li: 8 fans with screens, pump screen, wide screen, Strimer cable</text>
+      <text class="t-s" x="247" y="560" text-anchor="middle">light rings, 10 LCDs, fan speeds</text>
+      <rect class="b-hw" x="500" y="510" width="140" height="72" rx="8"/>
+      <text class="t-b" x="570" y="540" text-anchor="middle">RAM, board, GPU</text>
+      <text class="t-s" x="570" y="560" text-anchor="middle">KLEVV, ASUS, 5090 FE</text>
+    </svg>
+    </div>
+    <figcaption>Every path into the hardware goes through <code>rgb-theme</code>. The Lian Li daemon owns all Lian Li devices; OpenRGB is only allowed to touch memory, motherboard and graphics card, and its Lian Li detectors are switched off so the two never fight over a USB device.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>What is open source and what we wrote</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Piece</th><th>Job</th><th>Origin</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/sgtaziz/lian-li-linux">lianli-linux</a> (AUR)</td><td>Daemon and GUI for Lian Li fans, AIO, screens and Strimer. Plays video on the LCDs, stores RGB effects, runs fan curves.</td><td><span class="tag oss">open source</span></td></tr>
+      <tr><td><a href="https://openrgb.org">OpenRGB</a></td><td>Sets the two memory sticks, turns the motherboard lights off, keeps the GPU logo dark.</td><td><span class="tag oss">open source</span></td></tr>
+      <tr><td>ffmpeg, yt-dlp, bubblewrap, pyusb, FastAPI</td><td>Cut clips, fetch source video, sandbox the theme maker, raw USB, serve the app.</td><td><span class="tag oss">open source</span></td></tr>
+      <tr><td><code>rgb-themes</code> skill</td><td>What Claude reads before touching lights: hardware map, theme workflow, file layout, every gotcha we hit.</td><td><span class="tag ours">ours</span></td></tr>
+      <tr><td><code>rgb-theme</code></td><td>300-line Python CLI. Saves the live state as a theme and applies themes across both back ends.</td><td><span class="tag ours">ours</span></td></tr>
+      <tr><td><code>lianli_ipc.py</code></td><td>60-line client for the daemon's socket. Wraps writes in the guard the daemon demands.</td><td><span class="tag ours">ours</span></td></tr>
+      <tr><td><code>lcd_reboot.py</code></td><td>Sends the vendor reboot command to fan screens that froze.</td><td><span class="tag ours">ours</span></td></tr>
+      <tr><td>RGB Studio</td><td>Local web app: gallery, drawing of the case, per-part editor, try before saving, fan position check, AI theme maker.</td><td><span class="tag ours">ours</span></td></tr>
+      <tr><td><code>ram-rgb.service</code>, <code>rgb-studio.service</code></td><td>Re-apply memory colors at login; keep the app running.</td><td><span class="tag ours">ours</span></td></tr>
+      <tr><td><code>case-max-temp</code></td><td>Prints the hotter of CPU and GPU, as a sensor for the exhaust fan curve.</td><td><span class="tag ours">ours</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>The hardware</h2>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 760 400" role="img" aria-label="Schematic of the case seen through the side glass: two rear exhaust fans on chain B, three radiator fans on chain A, three bottom intake fans on chain C, the pump screen, the wide screen, the memory and the Strimer cable.">
+      <rect class="ln" x="20" y="20" width="520" height="360" rx="12"/>
+      <text class="t-s" x="30" y="14">side glass view, schematic</text>
+      <!-- rear B -->
+      <g><circle class="b-oss" cx="80" cy="110" r="38"/><circle class="b-oss" cx="80" cy="200" r="38"/>
+      <text class="t-b" x="80" y="114" text-anchor="middle">B·1</text><text class="t-b" x="80" y="204" text-anchor="middle">B·2</text>
+      <text class="t-s" x="80" y="258" text-anchor="middle">rear, exhaust</text></g>
+      <!-- radiator A -->
+      <g><circle class="b-oss" cx="470" cy="70" r="38"/><circle class="b-oss" cx="470" cy="160" r="38"/><circle class="b-oss" cx="470" cy="250" r="38"/>
+      <text class="t-b" x="470" y="74" text-anchor="middle">A·3</text><text class="t-b" x="470" y="164" text-anchor="middle">A·2</text><text class="t-b" x="470" y="254" text-anchor="middle">A·1</text></g>
+      <!-- bottom C -->
+      <g><circle class="b-oss" cx="160" cy="330" r="38"/><circle class="b-oss" cx="250" cy="330" r="38"/><circle class="b-oss" cx="340" cy="330" r="38"/>
+      <text class="t-b" x="160" y="334" text-anchor="middle">C·1</text><text class="t-b" x="250" y="334" text-anchor="middle">C·2</text><text class="t-b" x="340" y="334" text-anchor="middle">C·3</text></g>
+      <!-- pump -->
+      <rect class="b-hw" x="200" y="70" width="110" height="60" rx="8"/><text class="t-b" x="255" y="97" text-anchor="middle">Pump screen</text><text class="t-s" x="255" y="115" text-anchor="middle">2288×1080</text>
+      <!-- RAM -->
+      <rect class="b-hw" x="330" y="60" width="14" height="80" rx="3"/><rect class="b-hw" x="352" y="60" width="14" height="80" rx="3"/><text class="t-s" x="348" y="156" text-anchor="middle">RAM</text>
+      <!-- wide screen -->
+      <rect class="b-hw" x="170" y="200" width="230" height="46" rx="6"/><text class="t-b" x="285" y="221" text-anchor="middle">Wide screen 8.8"</text><text class="t-s" x="285" y="238" text-anchor="middle">1920×480</text>
+      <!-- legend column -->
+      <text class="t-b" x="570" y="50">Chain A · radiator</text><text class="t-s" x="570" y="68">3 reverse-blade fans, intake</text><text class="t-s" x="570" y="84">speed: motherboard CPU header</text>
+      <text class="t-b" x="570" y="124">Chain B · rear</text><text class="t-s" x="570" y="142">2 standard fans, exhaust</text><text class="t-s" x="570" y="158">speed: hotter of CPU and GPU</text>
+      <text class="t-b" x="570" y="198">Chain C · bottom</text><text class="t-s" x="570" y="216">3 reverse-blade fans, intake</text><text class="t-s" x="570" y="232">speed: GPU temperature</text>
+      <text class="t-b" x="570" y="272">Each fan</text><text class="t-s" x="570" y="290">400×400 screen in the hub</text><text class="t-s" x="570" y="306">3 light regions (see below)</text>
+      <text class="t-b" x="570" y="346">Also lit</text><text class="t-s" x="570" y="364">Strimer cable, two screen rings</text>
+    </svg>
+    </div>
+    <figcaption>Positions are schematic. The numbers are the order on each USB chain. On the radiator the order runs bottom to top, which is why fan 1 is at the bottom; RGB Studio's "Check fan positions" records this in <code>fan-map.json</code> so pictures land where you expect.</figcaption>
+  </figure>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Device</th><th>Driven by</th><th>Worth knowing</th></tr></thead>
+    <tbody>
+      <tr><td>8 × UNI FAN SL-INF LCD (3 chains)</td><td>lianli-daemon, USB</td><td>Region names mislead: <code>Center</code> is the blades, <code>Inner</code> the border lines, <code>Outer</code> the edge glow. Static and Breathing take one color per fan.</td></tr>
+      <tr><td>HydroShift II OLED Curve AIO</td><td>lianli-daemon, USB</td><td>Screen plus a light ring; only 35 of the ring's 45 addressable LEDs exist.</td></tr>
+      <tr><td>Universal Screen 8.8"</td><td>lianli-daemon, USB</td><td>Mounted wide (orientation 90), 60-LED ring.</td></tr>
+      <tr><td>Strimer Plus Wireless</td><td>lianli-daemon, 2.4 GHz dongle</td><td>The fans also appear over radio; they stay unbound so they remain wired.</td></tr>
+      <tr><td>2 × KLEVV DDR5 (8 LEDs each)</td><td>OpenRGB, I2C</td><td>Colors are lost at power-off, so a login service re-applies them.</td></tr>
+      <tr><td>ASUS X870E Dark Hero</td><td>OpenRGB</td><td>Kept off. The Polymo logo panel can only be changed in the BIOS.</td></tr>
+      <tr><td>RTX 5090 FE</td><td>OpenRGB</td><td>White only; kept off.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>What a theme is</h2>
+  <p>A theme is one JSON file. It holds the full RGB entry for each Lian Li device, the media for each of the ten screens keyed by serial, and the OpenRGB colors. Fan speeds are deliberately not in it, so no theme can ever make the PC run hot.</p>
+<pre><code>{
+  "name": "horde",
+  "title": "World of Warcraft: Horde",
+  "tagline": "Lok-tar ogar! Banner red, ember and gold",
+  "lianli": {
+    "rgb_devices": [
+      { "device_id": "hid:43a8:0104:10-2.4.1.2.4",        // fan chain A
+        "regions": [
+          { "effect": { "mode": "Static", "scope": "Center",   // blades
+                        "colors": [[255,0,0],[255,0,0],[255,0,0]],  // one per fan
+                        "brightness": 3, "speed": 1 } },
+          { "effect": { "mode": "Static", "scope": "Inner", ... } },  // border lines
+          { "effect": { "mode": "Static", "scope": "Outer", ... } }   // edge glow
+        ] },
+      ...                                                   // rings, Strimer
+    ],
+    "lcds": {
+      "hid:1cbe:a019:10-2.4.1.2.1": { "type": "video", "orientation": 180.0,
+                                      "path": "/home/fieldju/Pictures/horde/fan1-....mp4" },
+      ...                                                   // 10 screens
+    }
+  },
+  "openrgb": { "ram": ["FF6E00", "FF5A00", ... 8 LEDs], "motherboard": "off", "gpu": "000000" }
+}</code></pre>
+  <p><code>rgb-theme save NAME</code> writes this file from whatever is live on the PC, so a look tuned by hand in the Lian Li GUI can be captured as-is.</p>
+</section>
+
+<section>
+  <h2>What happens when you switch</h2>
+  <ol class="steps">
+    <li><span><b>Fit the theme to the hardware.</b> Ask the daemon what each device supports (<code>GetRgbCapabilities</code>) and trim or repeat colors so every effect has a valid count.</span></li>
+    <li><span><b>Take the lock.</b> A file lock in <code>~/.config/rgb-themes/.lock</code> shared by the CLI and RGB Studio. A second switch waits or is told the PC is busy.</span></li>
+    <li><span><b>Back up.</b> The daemon's whole config goes to <code>last-config-before-apply.json</code>.</span></li>
+    <li><span><b>One config write.</b> Read the config, swap in the theme's RGB devices and the media fields of each screen, send it back with <code>SetConfig</code>. Fan curves and sensor settings in the same config are left untouched. A missing media file becomes a warning and that screen keeps its picture.</span></li>
+    <li><span><b>Memory, board, GPU.</b> One <code>openrgb --noautoconnect</code> call. Its output is checked because it exits 0 even when a device is missing.</span></li>
+    <li><span><b>Restart the fan screens that changed.</b> Wait 10 s, stop the daemon, send the reboot command to those chains, start the daemon, and watch its log until all ten screens are back. This runs in its own systemd unit that always restarts the daemon, even if the caller dies.</span></li>
+  </ol>
+  <p>Step 6 exists because the fan LCD firmware sometimes freezes on the previous picture after a media change. Nothing short of the vendor reboot command clears it, so the switch now does it every time.</p>
+</section>
+
+<section>
+  <h2>RGB Studio and the theme maker</h2>
+  <div class="two">
+    <div>
+      <h3>The app</h3>
+      <p>A FastAPI server with a plain JavaScript front end, bound to 127.0.0.1. It imports <code>rgb-theme</code> as a module, so there is no second implementation of switching.</p>
+      <ul>
+        <li>Gallery of themes with posters made from their clips</li>
+        <li>A drawing of the case; click a fan, ring, cable or memory stick to edit just that part</li>
+        <li><b>Try on PC</b> shows an unsaved theme and remembers what to put back</li>
+        <li><b>Screen stuck?</b> restarts a fan chain's screens</li>
+        <li><b>Check fan positions</b> lights fans red, green, blue with numbers on the screens and saves the answer</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Guarding a local app</h3>
+      <p>Any website you visit could try to call a server on localhost. Every request must carry the right <code>Host</code>; every write also needs a custom header and a same-origin <code>Origin</code>, which forces a CORS preflight the app never answers.</p>
+      <p>Requests coming from the theme maker's own process tree are refused too: it has network access but no business changing the PC.</p>
+    </div>
+  </div>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 920 290" role="img" aria-label="Theme maker flow: RGB Studio starts Claude inside a bubblewrap sandbox that can only write to a staging folder. A checker then validates the draft and installs it as a theme. The sandbox has no access to the daemon socket, keys or the app's write API.">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="b-ours" x="20" y="60" width="150" height="80" rx="8"/>
+      <text class="t-b" x="95" y="94" text-anchor="middle">RGB Studio</text>
+      <text class="t-s" x="95" y="114" text-anchor="middle">"Make a new one"</text>
+      <line class="ln" x1="170" y1="100" x2="216" y2="100" marker-end="url(#ar2)"/>
+      <rect class="blocked" x="220" y="20" width="330" height="160" rx="10"/>
+      <text class="t-s" x="232" y="38">bubblewrap sandbox: system read-only</text>
+      <rect class="b-oss" x="236" y="60" width="130" height="80" rx="8"/>
+      <text class="t-b" x="301" y="94" text-anchor="middle">claude -p</text>
+      <text class="t-s" x="301" y="114" text-anchor="middle">reads SKILL.md</text>
+      <line class="ln" x1="366" y1="100" x2="396" y2="100" marker-end="url(#ar2)"/>
+      <rect class="b-data" x="400" y="60" width="136" height="80" rx="8"/>
+      <text class="t-b" x="468" y="88" text-anchor="middle">staging/NAME/</text>
+      <text class="t-s" x="468" y="108" text-anchor="middle">10 clips + theme.json</text>
+      <text class="t-s" x="468" y="124" text-anchor="middle">only writable place</text>
+      <text class="t-s" x="301" y="164" text-anchor="middle">yt-dlp · clip.py · web search</text>
+      <line class="ln" x1="550" y1="100" x2="596" y2="100" marker-end="url(#ar2)"/>
+      <rect class="b-ours" x="600" y="60" width="140" height="80" rx="8"/>
+      <text class="t-b" x="670" y="88" text-anchor="middle">install_draft</text>
+      <text class="t-s" x="670" y="108" text-anchor="middle">all 10 screens? files</text>
+      <text class="t-s" x="670" y="124" text-anchor="middle">inside staging? mp4/png?</text>
+      <line class="ln" x1="740" y1="100" x2="776" y2="100" marker-end="url(#ar2)"/>
+      <rect class="b-data" x="780" y="60" width="120" height="80" rx="8"/>
+      <text class="t-b" x="840" y="94" text-anchor="middle">New theme</text>
+      <text class="t-s" x="840" y="114" text-anchor="middle">+ ~/Pictures/NAME</text>
+      <text class="t-b" x="220" y="220">Hidden from the sandbox</text>
+      <text class="t-s" x="220" y="242">the daemon's socket and systemctl · ssh, gpg, gh, AWS and browser profiles · shell history</text>
+      <text class="t-s" x="220" y="262">and RGB Studio refuses any write request that comes from inside it</text>
+    </svg>
+    </div>
+    <figcaption>Type "make me a World of Warcraft druid theme" and a headless Claude finds footage, cuts ten calm loops, picks colors and writes a draft. It can never touch the lights itself. Only after the draft passes the checks does it show up in the gallery, where a person chooses to apply it.</figcaption>
+  </figure>
+  <p>The clip tool it uses, <code>clip.py</code>, crops and scales to each panel, builds seamless loops (crossfade or ping-pong), and makes a contact sheet with three scores per clip: average motion, peak motion and the jump at the loop point. The house rule is calm screens: motion 0 to 4, no cuts, no flashing.</p>
+</section>
+
+<section>
+  <h2>The themes so far</h2>
+  <p class="muted">Each strip is the eight memory LEDs of that theme.</p>
+  <div class="gallery">
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#0046FF"></i><i style="background:#1E3CFF"></i><i style="background:#3C28FF"></i><i style="background:#5A00FF"></i><i style="background:#6E00FF"></i><i style="background:#8C00FF"></i><i style="background:#A500FF"></i><i style="background:#BE00FF"></i></div><div class="b"><h3>Arcane</h3><p>Jinx, Vi and friends in hextech blue and shimmer violet</p><code>arcane</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#FF5000"></i><i style="background:#FF8C00"></i><i style="background:#B4D200"></i><i style="background:#00E632"></i><i style="background:#00E632"></i><i style="background:#00DC96"></i><i style="background:#00D2DC"></i><i style="background:#00BEFF"></i></div><div class="b"><h3>Cobblemon</h3><p>Starter Pokémon in fire orange, grass green and water blue</p><code>cobblemon</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#FFC800"></i><i style="background:#FFC800"></i><i style="background:#FFC800"></i><i style="background:#FFC800"></i><i style="background:#FFC800"></i><i style="background:#FF1450"></i><i style="background:#00C8FF"></i><i style="background:#00C8FF"></i></div><div class="b"><h3>Cyberpunk: Edgerunners</h3><p>David, Lucy and the crew in Night City yellow, cyan and pink</p><code>cyberpunk</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#FF0014"></i><i style="background:#FF0014"></i><i style="background:#FF0014"></i><i style="background:#FF0014"></i><i style="background:#00F0B4"></i><i style="background:#00F0B4"></i><i style="background:#00F0B4"></i><i style="background:#00F0B4"></i></div><div class="b"><h3>Dan Da Dan</h3><p>Curse red against psychic teal, with the opening dance</p><code>dandadan</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#FF3296"></i><i style="background:#FFD7E1"></i><i style="background:#963CFF"></i><i style="background:#FFD7E1"></i><i style="background:#FF3296"></i><i style="background:#FFD7E1"></i><i style="background:#963CFF"></i><i style="background:#FFD7E1"></i></div><div class="b"><h3>Hello Kitty</h3><p>My Melody, Hello Kitty and all their friends in pink and lavender</p><code>hello-kitty</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#1E46FF"></i><i style="background:#1E46FF"></i><i style="background:#1E46FF"></i><i style="background:#BED2FF"></i><i style="background:#BED2FF"></i><i style="background:#BED2FF"></i><i style="background:#BED2FF"></i><i style="background:#DC001E"></i></div><div class="b"><h3>Hollow Knight</h3><p>The Knight and Hornet in pale white and deep blue</p><code>hollow-knight</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#FF6E00"></i><i style="background:#FF5A00"></i><i style="background:#FF4600"></i><i style="background:#FF3200"></i><i style="background:#FF2200"></i><i style="background:#FF1700"></i><i style="background:#FF0B00"></i><i style="background:#FF0000"></i></div><div class="b"><h3>World of Warcraft: Horde</h3><p>Lok-tar ogar! Banner red, ember and gold</p><code>horde</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#28FF00"></i><i style="background:#28FF00"></i><i style="background:#28FF00"></i><i style="background:#FFFFFF"></i><i style="background:#FF0014"></i><i style="background:#FF0014"></i><i style="background:#FF0014"></i><i style="background:#28FF00"></i></div><div class="b"><h3>The Grinch (2018)</h3><p>Grinch green with Santa-suit red and snowy white, Max included</p><code>i-need-a-christmas</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#00FF3C"></i><i style="background:#00FF3C"></i><i style="background:#00FF3C"></i><i style="background:#FF6E00"></i><i style="background:#FF6E00"></i><i style="background:#285AFF"></i><i style="background:#285AFF"></i><i style="background:#00FF3C"></i></div><div class="b"><h3>Druid of the Emerald Dream</h3><p>Malfurion, Ysera and the Emerald Dream in green, druid orange and moonlight</p><code>make-me-a-world</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#FF3C0A"></i><i style="background:#FF3C0A"></i><i style="background:#FF006E"></i><i style="background:#FF006E"></i><i style="background:#FF006E"></i><i style="background:#8C00FF"></i><i style="background:#8C00FF"></i><i style="background:#8C00FF"></i></div><div class="b"><h3>Synthwave</h3><p>Neon sunsets, palm roads and a DeLorean</p><code>synthwave</code></div></article>
+    <article class="theme"><div class="strip" aria-hidden="true"><i style="background:#FF50AA"></i><i style="background:#FF50AA"></i><i style="background:#FF50AA"></i><i style="background:#A564FF"></i><i style="background:#A564FF"></i><i style="background:#00C8E6"></i><i style="background:#00C8E6"></i><i style="background:#00C8E6"></i></div><div class="b"><h3>Vaporwave</h3><p>Marble busts, old computers and pastel pools</p><code>vaporwave</code></div></article>
+  </div>
+</section>
+
+<section>
+  <h2>Login, and the one race we had to fix</h2>
+  <div class="two">
+    <div>
+      <p>The Lian Li daemon restores its own saved state when it starts, so fans, screens and cable need nothing at login. Memory colors do not persist, so <code>ram-rgb.service</code> runs <code>rgb-theme openrgb</code>.</p>
+      <p>That service used to fail: it started before the session had been granted access to <code>/dev/i2c-1</code>. It now waits up to a minute for read and write access, and retries on failure.</p>
+    </div>
+    <div>
+<pre><code>[Service]
+Type=oneshot
+ExecStartPre=/bin/sh -c 'for i in $(seq 120); do
+  [ -r /dev/i2c-1 ] &amp;&amp; [ -w /dev/i2c-1 ] &amp;&amp; exit 0
+  sleep 0.5; done; exit 1'
+ExecStart=%h/.local/bin/rgb-theme openrgb
+Restart=on-failure
+RestartSec=10</code></pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Fan curves, kept apart from themes</h2>
+  <p>The same daemon also sets fan speeds. Radiator fans and pump stay on the motherboard's CPU headers. The other two chains follow curves in the daemon config, with 2 °C of hysteresis so they do not hunt.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 620 270" role="img" aria-label="Line chart of two fan curves. Bottom intake follows GPU temperature from 25 percent at 30 degrees to 100 percent at 83 degrees. Rear exhaust follows the hotter of CPU and GPU from 25 percent at 35 degrees to 100 percent at 88 degrees.">
+      <line class="grid" x1="60" y1="20" x2="560" y2="20"/><line class="grid" x1="60" y1="70" x2="560" y2="70"/><line class="grid" x1="60" y1="120" x2="560" y2="120"/><line class="grid" x1="60" y1="170" x2="560" y2="170"/>
+      <line class="ln" x1="60" y1="220" x2="560" y2="220"/>
+      <text class="t-s" x="52" y="24" text-anchor="end">100%</text><text class="t-s" x="52" y="74" text-anchor="end">75%</text><text class="t-s" x="52" y="124" text-anchor="end">50%</text><text class="t-s" x="52" y="174" text-anchor="end">25%</text><text class="t-s" x="52" y="224" text-anchor="end">0%</text>
+      <text class="t-s" x="60" y="240" text-anchor="middle">30°C</text><text class="t-s" x="226.7" y="240" text-anchor="middle">50</text><text class="t-s" x="393.3" y="240" text-anchor="middle">70</text><text class="t-s" x="560" y="240" text-anchor="middle">90°C</text>
+      <polyline class="s-oss" points="60,170 226.7,150 351.7,110 435,60 501.7,20 560,20"/>
+      <polyline class="s-ours" points="60,170 101.7,170 268.3,150 393.3,100 476.7,50 543.3,20 560,20"/>
+      <circle class="f-oss" cx="226.7" cy="150" r="3.5"/><circle class="f-oss" cx="351.7" cy="110" r="3.5"/><circle class="f-oss" cx="435" cy="60" r="3.5"/><circle class="f-oss" cx="501.7" cy="20" r="3.5"/>
+      <circle class="f-ours" cx="101.7" cy="170" r="3.5"/><circle class="f-ours" cx="268.3" cy="150" r="3.5"/><circle class="f-ours" cx="393.3" cy="100" r="3.5"/><circle class="f-ours" cx="476.7" cy="50" r="3.5"/><circle class="f-ours" cx="543.3" cy="20" r="3.5"/>
+      <text class="t-b" x="330" y="84" text-anchor="end">Bottom intake</text><text class="t-s" x="330" y="100" text-anchor="end">vs GPU temperature</text>
+      <text class="t-b" x="440" y="134">Rear exhaust</text><text class="t-s" x="440" y="150">vs hotter of CPU and GPU</text>
+    </svg>
+    </div>
+    <figcaption>Fan duty against temperature. The exhaust sensor is our <code>case-max-temp</code> script. A command sensor only works if <code>temp_command</code> is set on the curve; otherwise the daemon falls back to 100%.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Things that cost us time</h2>
+  <div class="gotchas">
+    <div><b>Frozen fan screens</b><p>A fan showing an old picture is hung firmware. Reboots do not clear it. <code>lcd_reboot.py</code> does, and <code>apply</code> now runs it.</p></div>
+    <div><b>The daemon's OpenRGB server</b><p>Leave it off. While it is on, the daemon ignores its own saved lighting.</p></div>
+    <div><b>SetLcdMedia</b><p>Matches by an internal id and appends duplicates. Change screens by editing the full config instead.</p></div>
+    <div><b>Guarded writes</b><p>The daemon refuses writes without a guard built from <code>GetDaemonInfo</code>. <code>lianli_ipc.py</code> adds it.</p></div>
+    <div><b>OpenRGB says "fine"</b><p>It exits 0 with a device missing. Read its output, and always pass <code>--noautoconnect</code>.</p></div>
+    <div><b>Two firmware lines</b><p>Standard and reverse-blade fans carry different LCD firmware. Never cross-flash; flashing needs Windows.</p></div>
+    <div><b>Two PCs, one house</b><p>Wireless dongles hear each other's fans. Never use <code>BindAllWireless</code>; bind by MAC.</p></div>
+    <div><b>Pastels</b><p>Pale colors read as white on LEDs. Themes use two or three saturated colors.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Getting the same setup</h2>
+  <p>The repo has the skill, the CLI, RGB Studio, the service units, the eleven theme files and the notes. Device ids are ours, so the first job on another PC is mapping its hardware. The skill is written so Claude can do that with you.</p>
+  <div class="cmd col"><pre><code id="c1">yay -S lianli-linux openrgb ffmpeg bubblewrap python-pyusb yt-dlp
+git clone git@github.com:fieldju/pc-rgb.git &amp;&amp; cd pc-rgb
+./install.sh
+systemctl --user enable --now lianli-daemon</code></pre><button type="button" data-copy="c1">Copy</button></div>
+  <p>Then, in Claude Code:</p>
+  <div class="cmd col"><pre><code id="c2">Read ~/.claude/skills/rgb-themes/SKILL.md and docs/ADAPTING.md in the pc-rgb repo,
+then adapt the skill, rgb-theme and RGB Studio to this PC's hardware.</code></pre><button type="button" data-copy="c2">Copy</button></div>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>In the repo</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td><code>skill/rgb-themes/</code></td><td>The Claude Code skill and its three scripts. Goes to <code>~/.claude/skills/</code>.</td></tr>
+      <tr><td><code>studio/</code></td><td>RGB Studio: <code>server.py</code>, <code>static/</code>, <code>tools/clip.py</code>.</td></tr>
+      <tr><td><code>systemd/</code>, <code>bin/</code></td><td>The two user units and <code>case-max-temp</code>.</td></tr>
+      <tr><td><code>themes/</code>, <code>examples/</code></td><td>Theme files (no media), <code>fan-map.json</code>, the fan curves.</td></tr>
+      <tr><td><code>docs/</code></td><td><code>ADAPTING.md</code> for another PC, <code>NOTES.md</code> with the gotchas.</td></tr>
+      <tr><td><code>variants/wireless-fans-kraken/</code></td><td>The same idea on Everett's PC: wireless CL fans on a system-wide daemon, an NZXT Kraken screen through liquidctl, and a custom frame-by-frame fan fade uploaded with <code>SetRgbFrames</code>. A good example of how much changes with different parts and how much stays.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">Media is not in the repo. The clips are large and mostly cut from shows and games, so each PC builds its own.</p>
+</section>
+
+<footer>Written 23 December 2026 from the live configuration of the desktop. Versions: lianli-linux 1.4.0, OpenRGB 1.1.</footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Select and copy'});
+}));
+</script>
+</body>
+</html>
