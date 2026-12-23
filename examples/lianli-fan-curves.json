@@ -1,0 +1,98 @@
+{
+  "fan_curves": [
+    {
+      "name": "GPU Intake",
+      "temp_source": {
+        "type": "nvidia_gpu",
+        "gpu_index": 0,
+        "metric": "temp"
+      },
+      "curve": [
+        [
+          30.0,
+          25.0
+        ],
+        [
+          50.0,
+          35.0
+        ],
+        [
+          65.0,
+          55.0
+        ],
+        [
+          75.0,
+          80.0
+        ],
+        [
+          83.0,
+          100.0
+        ]
+      ]
+    },
+    {
+      "name": "Exhaust",
+      "temp_source": {
+        "type": "command",
+        "cmd": "/home/fieldju/.local/bin/case-max-temp"
+      },
+      "temp_command": "/home/fieldju/.local/bin/case-max-temp",
+      "curve": [
+        [
+          35.0,
+          25.0
+        ],
+        [
+          55.0,
+          35.0
+        ],
+        [
+          70.0,
+          60.0
+        ],
+        [
+          80.0,
+          85.0
+        ],
+        [
+          88.0,
+          100.0
+        ]
+      ]
+    }
+  ],
+  "fans": {
+    "speeds": [
+      {
+        "device_id": "hid:43a8:0104:10-6.4",
+        "speeds": [
+          "GPU Intake",
+          "GPU Intake",
+          "GPU Intake",
+          "GPU Intake"
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.1.2.4",
+        "speeds": [
+          "__mb_sync__",
+          "__mb_sync__",
+          "__mb_sync__",
+          "__mb_sync__"
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.2.1.4",
+        "speeds": [
+          "Exhaust",
+          "Exhaust",
+          "Exhaust",
+          "Exhaust"
+        ]
+      }
+    ],
+    "update_interval_ms": 1000,
+    "hysteresis_temp": 2.0,
+    "hysteresis_pwm": 5
+  }
+}

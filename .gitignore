@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+studio/jobs/
+studio/staging/
+studio/state/
+studio/tools/yt-dlp

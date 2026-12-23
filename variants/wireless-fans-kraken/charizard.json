@@ -1,0 +1,295 @@
+{
+  "name": "charizard",
+  "description": "Fire-type: orange fan centres, red outer rings, orange RAM/board/GPU/AIO ring, animated Charmander GIF (black background) on the Kraken screen",
+  "lianli": {
+    "rgb_devices": [
+      {
+        "device_id": "wireless:46:80:aa:88:19:e1",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "mode": "Static",
+              "colors": [
+                [
+                  255,
+                  70,
+                  0
+                ]
+              ],
+              "speed": 2,
+              "brightness": 4,
+              "direction": "Clockwise",
+              "scope": "Center",
+              "disabled": false
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "mode": "Static",
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "speed": 2,
+              "brightness": 4,
+              "direction": "Clockwise",
+              "scope": "Outer",
+              "disabled": false
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  70,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "wireless:53:80:aa:88:19:e1",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "mode": "Static",
+              "colors": [
+                [
+                  255,
+                  70,
+                  0
+                ],
+                [
+                  255,
+                  70,
+                  0
+                ]
+              ],
+              "speed": 2,
+              "brightness": 4,
+              "direction": "Clockwise",
+              "scope": "Center",
+              "disabled": false
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "mode": "Static",
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "speed": 2,
+              "brightness": 4,
+              "direction": "Clockwise",
+              "scope": "Outer",
+              "disabled": false
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  70,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  70,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          }
+        ]
+      },
+      {
+        "device_id": "wireless:b8:9a:f4:e5:66:e1",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "mode": "Static",
+              "colors": [
+                [
+                  255,
+                  70,
+                  0
+                ],
+                [
+                  255,
+                  70,
+                  0
+                ]
+              ],
+              "speed": 2,
+              "brightness": 4,
+              "direction": "Clockwise",
+              "scope": "Center",
+              "disabled": false
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "mode": "Static",
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "speed": 2,
+              "brightness": 4,
+              "direction": "Clockwise",
+              "scope": "Outer",
+              "disabled": false
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  70,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  70,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          }
+        ]
+      }
+    ],
+    "fade": {
+      "center": [
+        [
+          255,
+          70,
+          0
+        ],
+        [
+          255,
+          12,
+          0
+        ]
+      ],
+      "outer": [
+        255,
+        0,
+        0
+      ],
+      "dim": 0.35,
+      "frames": 80,
+      "interval_ms": 50,
+      "outer_dim": 0.45
+    }
+  },
+  "kraken": {
+    "type": "gif",
+    "path": "/home/fieldju/Pictures/charizard/charizard-sprite.gif",
+    "brightness": 80,
+    "orientation": 0
+  },
+  "openrgb": {
+    "ram": "FF4600",
+    "motherboard": "FF4600",
+    "gpu": "FF4600",
+    "kraken_ring": "FF4600"
+  }
+}

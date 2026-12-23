@@ -1,0 +1,12 @@
+[Unit]
+Description=Re-apply Kraken screen, fan fade and RAM / motherboard / GPU lights after resume from sleep
+After=suspend.target lianli-daemon-system.service
+
+[Service]
+Type=oneshot
+# the Lian Li daemon re-sends its config a few seconds after resume and USB needs to settle
+ExecStartPre=/usr/bin/sleep 8
+ExecStart=/home/fieldju/.claude/skills/rgb-themes/scripts/rgb-theme boot
+
+[Install]
+WantedBy=suspend.target

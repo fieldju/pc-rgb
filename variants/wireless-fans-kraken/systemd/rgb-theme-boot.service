@@ -1,0 +1,10 @@
+[Unit]
+Description=Re-apply Kraken screen and RAM / motherboard / GPU lights of the active rgb theme
+After=lianli-daemon-system.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/fieldju/.claude/skills/rgb-themes/scripts/rgb-theme boot
+
+[Install]
+WantedBy=multi-user.target

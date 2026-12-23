@@ -1,0 +1,799 @@
+{
+  "name": "i-need-a-christmas",
+  "description": "Illumination's The Grinch: Grinch-green blades with red borders on the Grinch fans, red blades with green borders on Max, Santa-suit Grinch and the snowman (rear pair, bottom middle); dim white edge glow; AIO ring green, 8.8\" ring red; slow Twinkle Strimer green/red/white; RAM green/red/white. AIO: snowy Whoville, 8.8\": sleigh under the moon; 1080p clips from the official trailers.",
+  "lianli": {
+    "rgb_devices": [
+      {
+        "device_id": "hid:0416:8050:10-2.4.2.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.1.2.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.2.1.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-6.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "wireless:3c:d1:07:f5:17:e1",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Twinkle",
+              "scope": "All",
+              "speed": 1
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  40,
+                  255,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Twinkle",
+              "scope": "All",
+              "speed": 1
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:0416:8051:10-2.4.1.3.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  255,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      }
+    ],
+    "lcds": {
+      "hid:1cbe:a068:10-2.4.1.3.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/aio-whoville-snow.mp4",
+        "orientation": 90.0,
+        "rgb": [
+          154,
+          26,
+          26
+        ],
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a088:10-2.4.2.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/screen-sleigh-moon.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/fan3-grinch-grump.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/fan2-grinch-cocoa.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.3": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/fan1-grinch-grin.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/fan4-max.mp4",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.2": {
+        "type": "image",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/fan5-santa-grinch.png",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/fan6-grinch-headband.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.2": {
+        "type": "image",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/fan7-snowman.png",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.3": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/i-need-a-christmas/fan8-grinch-smile.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      }
+    }
+  },
+  "openrgb": {
+    "ram": [
+      "28FF00",
+      "28FF00",
+      "28FF00",
+      "FFFFFF",
+      "FF0014",
+      "FF0014",
+      "FF0014",
+      "28FF00"
+    ],
+    "motherboard": "off",
+    "gpu": "000000"
+  },
+  "title": "The Grinch (2018)",
+  "tagline": "Grinch green with Santa-suit red and snowy white, Max included"
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=RGB Studio (local web app for PC lighting themes, http://127.0.0.1:7777)
+After=lianli-daemon.service
+
+[Service]
+WorkingDirectory=%h/rgb-studio
+ExecStart=%h/rgb-studio/.venv/bin/uvicorn server:app --host 127.0.0.1 --port 7777
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

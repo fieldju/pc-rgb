@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Save, list and switch whole-PC lighting themes (Lian Li daemon + OpenRGB).
+
+  rgb-theme list                 themes, active one marked *
+  rgb-theme current              name of the active theme
+  rgb-theme show NAME            print a theme file
+  rgb-theme save NAME [-d TEXT]  snapshot what is on the PC now into a theme
+  rgb-theme apply NAME           switch the PC to a theme (Lian Li + OpenRGB), mark it active, then restart
+                                 the fan screens so none stays frozen (--no-reset skips that)
+  rgb-theme openrgb              (re)apply only the OpenRGB part of the active theme
+                                 (ram-rgb.service runs this at login)
+
+Themes live in ~/.config/rgb-themes/themes/NAME.json. A theme holds:
+  lianli.rgb_devices  full rgb.devices entries from the daemon config (fans, AIO ring, screen ring, Strimer)
+  lianli.lcds         per-LCD media by serial: type, path, orientation, rgb, fps, framing
+  openrgb             ram (list of hex colors per LED, applied to both sticks),
+                      motherboard ("off" or hex list), gpu (hex; the 5090 FE is white-only, "000000" = off)
+Fan speeds/curves are never part of a theme.
+"""
+import argparse
+import contextlib
+import copy
+import fcntl
+import json
+import os
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from lianli_ipc import call  # noqa: E402
+
+HOME = os.path.expanduser("~")
+BASE = os.path.join(HOME, ".config", "rgb-themes")
+THEMES = os.path.join(BASE, "themes")
+ACTIVE = os.path.join(BASE, "active")
+LCD_KEYS = ("type", "path", "orientation", "rgb", "fps", "framing")
+
+# OpenRGB device selectors (see SKILL.md): RAM sticks by index, the rest by exact name.
+RAM_DEVICES = ["0", "1"]
+MOTHERBOARD = "ASUS ROG CROSSHAIR X870E DARK HERO"
+GPU = "NVIDIA GeForce RTX 5090 FE"
+
+LOCK = os.path.join(BASE, ".lock")
+# Fan chains by the prefix of their LCD serials (letters as in lcd_reboot.py)
+CHAIN_LCDS = {"A": "hid:1cbe:a019:10-2.4.1.2.", "B": "hid:1cbe:a019:10-2.4.2.1.", "C": "hid:1cbe:a019:10-6."}
+
+
+class Busy(Exception):
+    pass
+
+
+@contextlib.contextmanager
+def hardware_lock(wait=0):
+    """One change to the PC at a time, shared by this CLI and the RGB Studio app."""
+    os.makedirs(BASE, exist_ok=True)
+    with open(LOCK, "w") as f:
+        end = time.time() + wait
+        while True:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.time() >= end:
+                    raise Busy("the PC is already changing themes") from None
+                time.sleep(0.3)
+        yield
+
+
+def write_json(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(data, f, indent=2)
+    os.replace(tmp, path)
+
+
+def path_of(name):
+    return os.path.join(THEMES, f"{name}.json")
+
+
+def load(name):
+    p = path_of(name)
+    if not os.path.exists(p):
+        sys.exit(f"no theme '{name}' ({p}); see: rgb-theme list")
+    with open(p) as f:
+        return json.load(f)
+
+
+def active_name():
+    try:
+        return open(ACTIVE).read().strip() or None
+    except FileNotFoundError:
+        return None
+
+
+def cmd_list(_):
+    os.makedirs(THEMES, exist_ok=True)
+    cur = active_name()
+    for f in sorted(os.listdir(THEMES)):
+        if f.endswith(".json"):
+            n = f[:-5]
+            d = load(n).get("description", "")
+            print(f"{'*' if n == cur else ' '} {n:20} {d}")
+
+
+def cmd_current(_):
+    print(active_name() or "(none)")
+
+
+def cmd_show(a):
+    print(json.dumps(load(a.name), indent=2))
+
+
+def cmd_save(a):
+    cfg = call("GetConfig")
+    prev = {}
+    if os.path.exists(path_of(a.name)):
+        prev = load(a.name)
+    cur = active_name()
+    openrgb = prev.get("openrgb") or (load(cur).get("openrgb") if cur and os.path.exists(path_of(cur)) else None)
+    theme = {
+        **prev,
+        "name": a.name,
+        "description": a.description or prev.get("description", ""),
+        "lianli": {
+            "rgb_devices": cfg["rgb"]["devices"],
+            "lcds": {l["serial"]: {k: l.get(k) for k in LCD_KEYS} for l in cfg["lcds"]},
+        },
+        "openrgb": openrgb or {"ram": ["FFFFFF"], "motherboard": "off", "gpu": "000000"},
+    }
+    os.makedirs(THEMES, exist_ok=True)
+    with open(path_of(a.name), "w") as f:
+        json.dump(theme, f, indent=2)
+    print(f"saved {path_of(a.name)}")
+    if not openrgb:
+        print("note: no OpenRGB colors known; edit the theme's openrgb section (RAM defaulted to white)")
+
+
+def openrgb_args(o):
+    args = ["openrgb", "--noautoconnect"]
+    ram = ",".join(o.get("ram", ["FFFFFF"]))
+    for d in RAM_DEVICES:
+        args += ["-d", d, "-m", "direct", "-c", ram]
+    mb = o.get("motherboard", "off")
+    args += ["-d", MOTHERBOARD] + (["-m", "off"] if mb == "off" else ["-m", "direct", "-c", ",".join(mb)])
+    args += ["-d", GPU, "-m", "direct", "-c", o.get("gpu", "000000")]
+    return args
+
+
+def apply_openrgb(o):
+    """Set RAM, motherboard and GPU. Returns an error text, or "" when fine."""
+    try:
+        r = subprocess.run(openrgb_args(o), capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        return "openrgb took too long"
+    out = r.stdout + r.stderr
+    # openrgb exits 0 even when a device is missing
+    bad = [l for l in out.splitlines() if "rror" in l or "not found" in l.lower() or "Empty device" in l]
+    return (out.strip() or f"exit {r.returncode}") if r.returncode or bad else ""
+
+
+def cmd_openrgb(_):
+    n = active_name()
+    if not n:
+        sys.exit("no active theme")
+    err = apply_openrgb(load(n)["openrgb"])
+    if err:
+        sys.exit("openrgb failed:\n" + err)  # fail loudly so the service retries
+
+
+def fit_colors(effect, params):
+    """Give an effect the number of colors its mode takes (extra ones dropped, missing ones repeated)."""
+    p = next((x for x in params if x["mode"] == effect.get("mode")), None)
+    cs = effect.get("colors") or []
+    if not p:
+        return
+    lo, hi = p["min_colors"], p["max_colors"]
+    if hi == 0:
+        effect["colors"] = []
+    elif len(cs) > hi:
+        effect["colors"] = cs[:hi]
+    elif len(cs) < lo:
+        base = cs or [[255, 255, 255]]
+        effect["colors"] = [list(base[i % len(base)]) for i in range(lo)]
+
+
+def normalised(t):
+    """Copy of a theme with every effect's color count valid for the hardware."""
+    t = copy.deepcopy(t)
+    caps = {c["device_id"]: c for c in call("GetRgbCapabilities")}
+    for d in t["lianli"]["rgb_devices"]:
+        c = caps.get(d["device_id"])
+        if not c:
+            continue
+        by_scope = {r.get("scope"): r["effects"] for r in c.get("region_parameters") or []}
+        for x in (d.get("zones") or []) + (d.get("regions") or []):
+            fit_colors(x["effect"], by_scope.get(x["effect"].get("scope")) or c["effect_parameters"])
+    return t
+
+
+def push_lianli(rgb_devices, lcds):
+    """Send lights and screens in one config write. Returns (warnings, chains whose screens changed)."""
+    cfg = call("GetConfig")
+    by_id = {d["device_id"]: d for d in rgb_devices}
+    # replace matching device entries, keep any device the theme doesn't mention
+    cfg["rgb"]["devices"] = [by_id.pop(d["device_id"], d) for d in cfg["rgb"]["devices"]] + list(by_id.values())
+    warnings, changed = [], set()
+    for l in cfg["lcds"]:  # media fields only; keep sensors/templates and unknown screens
+        m = lcds.get(l["serial"])
+        if not m:
+            continue
+        if m.get("path") and not os.path.exists(m["path"]):
+            warnings.append(f"{os.path.basename(m['path'])} is missing, so that screen keeps its old picture")
+            continue
+        if any(l.get(k) != m.get(k) for k in m):
+            changed |= {c for c, pre in CHAIN_LCDS.items() if l["serial"].startswith(pre)}
+        l.update(m)
+    call("SetConfig", {"config": cfg})
+    return warnings, sorted(changed)
+
+
+def snapshot():
+    cfg = call("GetConfig")
+    write_json(os.path.join(BASE, "last-config-before-apply.json"), cfg)
+    return {"rgb_devices": cfg["rgb"]["devices"],
+            "lcds": {l["serial"]: {k: l.get(k) for k in LCD_KEYS} for l in cfg["lcds"]}}
+
+
+def reset_screens(chains):
+    """Restart the fan screens of these chains (they can freeze on the old picture after a switch).
+
+    Runs in its own systemd unit that always starts the daemon again, even if the caller dies."""
+    if not chains:
+        return ""
+    script = os.path.join(os.path.dirname(os.path.realpath(__file__)), "lcd_reboot.py")
+    since = time.strftime("%Y-%m-%d %H:%M:%S")
+    r = subprocess.run(["systemd-run", "--user", "--wait", "--collect", "--pipe", "--quiet",
+                        "-p", "ExecStopPost=/usr/bin/systemctl --user start lianli-daemon",
+                        "/usr/bin/python3", script, *chains], capture_output=True, text=True, timeout=90)
+    err = (r.stderr or r.stdout).strip() if r.returncode else ""
+    want = len(call_when_ready("GetConfig")["lcds"])
+    seen = 0
+    for _ in range(40):  # the daemon logs each screen as it comes back
+        log = subprocess.run(["journalctl", "--user", "-u", "lianli-daemon", "--since", since, "--no-pager", "-o", "cat"],
+                             capture_output=True, text=True).stdout
+        start = log.rfind("Opened SL-INF")
+        seen = len({l.split("serial: ")[1].split(",")[0] for l in log.splitlines() if "attached (serial: " in l})
+        if seen >= want and start >= 0:
+            return err
+        time.sleep(0.5)
+    return err or f"only {seen} of {want} screens came back"
+
+
+def call_when_ready(method, tries=40):
+    for i in range(tries):
+        try:
+            return call(method)
+        except (OSError, RuntimeError, ValueError):
+            if i == tries - 1:
+                raise
+            time.sleep(0.5)
+
+
+def cmd_apply(a):
+    t = normalised(load(a.name))
+    with hardware_lock(wait=60):
+        snapshot()
+        warnings, changed = push_lianli(t["lianli"]["rgb_devices"], t["lianli"]["lcds"])
+        with open(ACTIVE, "w") as f:
+            f.write(a.name + "\n")
+        print(f"lian li: applied '{a.name}'")
+        err = apply_openrgb(t["openrgb"])
+        print("openrgb: " + (err or "applied"))
+        if changed and not a.no_reset:
+            print("restarting fan screens (about 25 s) ...", flush=True)
+            time.sleep(10)  # let the switch settle first
+            e = reset_screens(changed)
+            print("fan screens: " + (e or "restarted"))
+    for w in warnings:
+        print("warning: " + w)
+    if err:
+        sys.exit(1)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    s = p.add_subparsers(dest="cmd", required=True)
+    s.add_parser("list").set_defaults(f=cmd_list)
+    s.add_parser("current").set_defaults(f=cmd_current)
+    x = s.add_parser("show"); x.add_argument("name"); x.set_defaults(f=cmd_show)
+    x = s.add_parser("save"); x.add_argument("name"); x.add_argument("-d", "--description"); x.set_defaults(f=cmd_save)
+    x = s.add_parser("apply"); x.add_argument("name"); x.add_argument("--no-reset", action="store_true"); x.set_defaults(f=cmd_apply)
+    s.add_parser("openrgb").set_defaults(f=cmd_openrgb)
+    a = p.parse_args()
+    a.f(a)
+
+
+if __name__ == "__main__":
+    main()

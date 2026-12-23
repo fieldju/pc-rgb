@@ -1,0 +1,795 @@
+{
+  "name": "cobblemon",
+  "description": "Cobblemon / Cobbleverse Minecraft: starter-trio colors - fire-orange blades / water-blue border lines / grass-green edge glow; AIO ring orange, 8.8\" ring green; Strimer Twinkle in all three; RAM orange->green->blue; GIFs in ~/Pictures/cobblemon/",
+  "lianli": {
+    "rgb_devices": [
+      {
+        "device_id": "hid:0416:8050:10-2.4.2.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.1.2.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  190,
+                  255
+                ],
+                [
+                  0,
+                  190,
+                  255
+                ],
+                [
+                  0,
+                  190,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  80,
+                  0
+                ],
+                [
+                  255,
+                  80,
+                  0
+                ],
+                [
+                  255,
+                  80,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.2.1.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  190,
+                  255
+                ],
+                [
+                  0,
+                  190,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  80,
+                  0
+                ],
+                [
+                  255,
+                  80,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-6.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  190,
+                  255
+                ],
+                [
+                  0,
+                  190,
+                  255
+                ],
+                [
+                  0,
+                  190,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  80,
+                  0
+                ],
+                [
+                  255,
+                  80,
+                  0
+                ],
+                [
+                  255,
+                  80,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "wireless:3c:d1:07:f5:17:e1",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  80,
+                  0
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  190,
+                  255
+                ],
+                [
+                  255,
+                  80,
+                  0
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  190,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Twinkle",
+              "scope": "All",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  80,
+                  0
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  190,
+                  255
+                ],
+                [
+                  255,
+                  80,
+                  0
+                ],
+                [
+                  0,
+                  230,
+                  50
+                ],
+                [
+                  0,
+                  190,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Twinkle",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:0416:8051:10-2.4.1.3.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  80,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      }
+    ],
+    "lcds": {
+      "hid:1cbe:a068:10-2.4.1.3.2.2": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/aio-charizard-sunset.gif",
+        "orientation": 90,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      },
+      "hid:1cbe:a088:10-2.4.2.2.2": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/screen-cobbled-farms-pan.gif",
+        "orientation": 90,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.1": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/fan1-starters-sleeping.gif",
+        "orientation": 180,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.2": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/fan2-pikachu-spark.gif",
+        "orientation": 180,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.3": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/fan3-deoxys.gif",
+        "orientation": 180,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.1": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/fan4-furret.gif",
+        "orientation": 0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.2": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/fan5-haunter-wave.gif",
+        "orientation": 0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      },
+      "hid:1cbe:a019:10-6.1": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/fan6-tyrunt.gif",
+        "orientation": 90,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      },
+      "hid:1cbe:a019:10-6.2": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/fan7-shiny-swoobat.gif",
+        "orientation": 90,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      },
+      "hid:1cbe:a019:10-6.3": {
+        "type": "gif",
+        "path": "/home/fieldju/Pictures/cobblemon/fan8-shedinja.gif",
+        "orientation": 90,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0,
+          "offset_y": 0,
+          "zoom": 1
+        }
+      }
+    }
+  },
+  "openrgb": {
+    "ram": [
+      "FF5000",
+      "FF8C00",
+      "B4D200",
+      "00E632",
+      "00E632",
+      "00DC96",
+      "00D2DC",
+      "00BEFF"
+    ],
+    "motherboard": "off",
+    "gpu": "000000"
+  },
+  "title": "Cobblemon",
+  "tagline": "Starter Pok\u00e9mon in fire orange, grass green and water blue"
+}

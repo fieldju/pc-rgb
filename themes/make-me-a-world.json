@@ -1,0 +1,799 @@
+{
+  "name": "make-me-a-world",
+  "description": "WoW druid: emerald green blades (Malfurion, Ysera, dream magic, seedling), druid-orange for Ursoc, moonlight blue for the moonkin and Ysera's constellation; orange/green borders, dim blue edge glow; AIO ring green, 8.8\" ring blue; slow Tide Strimer; RAM green/orange/blue; clips from official WoW cinematics in media/",
+  "lianli": {
+    "rgb_devices": [
+      {
+        "device_id": "hid:0416:8050:10-2.4.2.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.1.2.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  0,
+                  255,
+                  60
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.2.1.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  0,
+                  255,
+                  60
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-6.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  0,
+                  255,
+                  60
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "wireless:3c:d1:07:f5:17:e1",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Tide",
+              "scope": "All",
+              "speed": 1
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  0,
+                  255,
+                  60
+                ],
+                [
+                  40,
+                  90,
+                  255
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Tide",
+              "scope": "All",
+              "speed": 1
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:0416:8051:10-2.4.1.3.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  0,
+                  255,
+                  60
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      }
+    ],
+    "lcds": {
+      "hid:1cbe:a068:10-2.4.1.3.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/aio-emerald-dream-portal.mp4",
+        "orientation": 90.0,
+        "rgb": [
+          154,
+          26,
+          26
+        ],
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a088:10-2.4.2.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/screen-moonlit-pools.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/fan3-malfurion-night.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/fan2-ysera.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.3": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/fan1-malfurion.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/fan4-moonkin.mp4",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/fan5-dream-magic.mp4",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/fan6-ursoc.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/fan7-ysera-constellation.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.3": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/make-me-a-world/fan8-world-tree-seedling.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      }
+    }
+  },
+  "openrgb": {
+    "ram": [
+      "00FF3C",
+      "00FF3C",
+      "00FF3C",
+      "FF6E00",
+      "FF6E00",
+      "285AFF",
+      "285AFF",
+      "00FF3C"
+    ],
+    "motherboard": "off",
+    "gpu": "000000"
+  },
+  "title": "Druid of the Emerald Dream",
+  "tagline": "Malfurion, Ysera and the Emerald Dream in green, druid orange and moonlight"
+}

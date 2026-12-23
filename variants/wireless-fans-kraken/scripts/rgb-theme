@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Save, list and switch lighting themes on everett-desktop (run as fieldju over ssh; no UI for the kid).
+
+  rgb-theme list | current | show NAME
+  rgb-theme save NAME [-d TEXT]   snapshot the live Lian Li fan lighting into a theme (keeps its kraken/openrgb parts)
+  rgb-theme apply NAME            fans (Lian Li daemon) + Kraken screen (liquidctl) + RAM/board/GPU (OpenRGB)
+  rgb-theme openrgb               re-apply only the OpenRGB part (and fan fade) of the active theme
+  rgb-theme boot                  openrgb + Kraken screen again (rgb-theme-boot.service runs this)
+
+Themes: ~fieldju/.config/rgb-themes/themes/NAME.json
+  lianli.rgb_devices  full rgb.devices entries of the system daemon config (3 wireless fan groups)
+  kraken              {"type": "gif"|"static", "path": FILE, "brightness": 0-100, "orientation": 0|90|180|270}
+  openrgb             {"ram": HEX, "motherboard": HEX or "off", "gpu": HEX, "kraken_ring": HEX or "off"}
+Fan speeds/curves are never part of a theme.
+"""
+import argparse, json, math, os, subprocess, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from lianli_ipc import call  # noqa: E402
+
+BASE = "/home/fieldju/.config/rgb-themes"
+THEMES = os.path.join(BASE, "themes")
+ACTIVE = os.path.join(BASE, "active")
+SUDO = [] if os.geteuid() == 0 else ["sudo", "-n"]
+RAM_DEVICES = ["0", "1"]                       # Corsair Vengeance RGB DDR5 x2 (same name, so by index)
+MOTHERBOARD = "MSI MYSTIC LIGHT"
+GPU = "NVIDIA GeForce RTX 5080 FE"
+KRAKEN_RING = "NZXT Kraken 2024 ELITE Series RGB"  # light ring around the AIO screen
+
+
+def path_of(n): return os.path.join(THEMES, f"{n}.json")
+
+
+def load(n):
+    if not os.path.exists(path_of(n)):
+        sys.exit(f"no theme '{n}'; see: rgb-theme list")
+    with open(path_of(n)) as f:
+        return json.load(f)
+
+
+def active_name():
+    try:
+        return open(ACTIVE).read().strip() or None
+    except FileNotFoundError:
+        return None
+
+
+def run(args, timeout=120):
+    try:
+        r = subprocess.run(SUDO + args, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return f"{args[0]} took too long"
+    out = (r.stdout + r.stderr).strip()
+    bad = [l for l in out.splitlines() if "rror" in l or "not found" in l.lower() or "Empty device" in l]
+    return (out or f"exit {r.returncode}") if r.returncode or bad else ""
+
+
+def apply_openrgb(o):
+    args = ["openrgb", "--noautoconnect"]
+    for d in RAM_DEVICES:
+        args += ["-d", d, "-m", "direct", "-c", o.get("ram", "FFFFFF")]
+    for dev, v, mode in ((MOTHERBOARD, o.get("motherboard", "off"), "direct"), (GPU, o.get("gpu", "000000"), "direct"),
+                         (KRAKEN_RING, o.get("kraken_ring", "off"), "static")):  # the ring ignores direct mode
+        args += ["-d", dev, "-m", mode, "-c", "000000" if v == "off" else v]
+    return run(args, 60)
+
+
+def apply_kraken(k):
+    if not k:
+        return ""
+    if not os.path.exists(k["path"]):
+        return f"{k['path']} is missing, screen left as it was"
+    errs = [run(["liquidctl", "set", "lcd", "screen", k.get("type", "gif"), k["path"]]),
+            run(["liquidctl", "set", "lcd", "screen", "brightness", str(k.get("brightness", 80))]),
+            run(["liquidctl", "set", "lcd", "screen", "orientation", str(k.get("orientation", 0))])]
+    return "; ".join(e for e in errs if e)
+
+
+def apply_lianli(devs):
+    cfg = call("GetConfig")
+    by_id = {d["device_id"]: d for d in devs}
+    cur = (cfg.get("rgb") or {}).get("devices") or []
+    cfg["rgb"] = {**(cfg.get("rgb") or {"enabled": True, "openrgb_server": False, "openrgb_port": 6743,
+                                        "openrgb_per_fan_zones": False, "openrgb_regions": False}),
+                  "devices": [by_id.pop(d["device_id"], d) for d in cur] + list(by_id.values())}
+    cfg["rgb"]["openrgb_server"] = False  # never on: the daemon would ignore its own saved lighting
+    call("SetConfig", {"config": cfg})
+
+
+def apply_fade(f):
+    """Upload a gentle centre fade to every bound fan group; the fans loop it themselves (SetRgbFrames).
+
+    Per fan: LEDs 0-7 = centre, 8-23 = outer. The built-in modes are all chases or fade to black,
+    so this is the only way to get a soft breath. It is lost when the daemon re-sends its config
+    (daemon restart, reboot, SetConfig), so it is uploaded after those."""
+    if not f:
+        return ""
+    a, b = f["center"]; n = f.get("frames", 80); dim = f.get("dim", 0.35); odim = f.get("outer_dim", 0)
+    try:
+        for d in call("ListDevices"):
+            if not d["device_id"].startswith("wireless:"):
+                continue
+            frames = []
+            for i in range(n):
+                t = (1 - math.cos(2 * math.pi * i / n)) / 2
+                c = [round((a[k] + (b[k] - a[k]) * t) * (1 - dim * t)) for k in range(3)]
+                o = [round(v * (1 - odim * (1 - t))) for v in f["outer"]]  # opposite phase: bright while the centre is dim
+                frames.append(([c] * 8 + [o] * 16) * d["fan_count"])
+            call("SetRgbFrames", {"device_id": d["device_id"], "frames": frames, "interval_ms": f.get("interval_ms", 50)})
+    except (OSError, RuntimeError, ValueError) as e:
+        return str(e)
+    return ""
+
+
+def cmd_list(_):
+    os.makedirs(THEMES, exist_ok=True)
+    cur = active_name()
+    for f in sorted(os.listdir(THEMES)):
+        if f.endswith(".json"):
+            print(f"{'*' if f[:-5] == cur else ' '} {f[:-5]:20} {load(f[:-5]).get('description', '')}")
+
+
+def cmd_save(a):
+    prev = load(a.name) if os.path.exists(path_of(a.name)) else (load(active_name()) if active_name() else {})
+    t = {**prev, "name": a.name, "description": a.description or prev.get("description", ""),
+         "lianli": {**prev.get("lianli", {}), "rgb_devices": call("GetConfig")["rgb"]["devices"]}}
+    os.makedirs(THEMES, exist_ok=True)
+    with open(path_of(a.name), "w") as f:
+        json.dump(t, f, indent=2)
+    print(f"saved {path_of(a.name)}")
+
+
+def cmd_apply(a):
+    t = load(a.name)
+    apply_lianli(t["lianli"]["rgb_devices"])
+    with open(ACTIVE, "w") as f:
+        f.write(a.name + "\n")
+    time.sleep(3)  # let the daemon finish re-sending its config before the fade goes on top
+    ef = apply_fade(t["lianli"].get("fade")); print("fans: " + (ef or "applied"))
+    ek = apply_kraken(t.get("kraken")); print("kraken screen: " + (ek or "applied"))
+    eo = apply_openrgb(t.get("openrgb", {})); print("openrgb: " + (eo or "applied"))
+    if ek or eo:
+        sys.exit(1)
+
+
+def cmd_openrgb(a):
+    n = active_name()
+    if not n:
+        sys.exit("no active theme")
+    t = load(n)
+    for i in range(6):  # at boot the SMBus/USB lights can be a few seconds late
+        err = apply_openrgb(t.get("openrgb", {}))
+        if not err:
+            break
+        time.sleep(5)
+    for i in range(12):  # fan fade: the daemon needs its fans bound first
+        ef = apply_fade(t["lianli"].get("fade"))
+        if not ef:
+            break
+        time.sleep(5)
+    ek = ""
+    if getattr(a, "kraken", False):  # boot: the screen falls back to its stock display after a power-off
+        for i in range(6):
+            ek = apply_kraken(t.get("kraken"))
+            if not ek:
+                break
+            time.sleep(5)
+    if err or ef or ek:
+        sys.exit("failed:\n" + "\n".join(e for e in (err, ef, ek) if e))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    s = p.add_subparsers(dest="cmd", required=True)
+    s.add_parser("list").set_defaults(f=cmd_list)
+    s.add_parser("current").set_defaults(f=lambda _: print(active_name() or "(none)"))
+    x = s.add_parser("show"); x.add_argument("name"); x.set_defaults(f=lambda a: print(json.dumps(load(a.name), indent=2)))
+    x = s.add_parser("save"); x.add_argument("name"); x.add_argument("-d", "--description"); x.set_defaults(f=cmd_save)
+    x = s.add_parser("apply"); x.add_argument("name"); x.set_defaults(f=cmd_apply)
+    s.add_parser("openrgb").set_defaults(f=cmd_openrgb)
+    s.add_parser("boot").set_defaults(f=cmd_openrgb, kraken=True)
+    a = p.parse_args(); a.f(a)
+
+
+if __name__ == "__main__":
+    main()

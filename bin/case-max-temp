@@ -1,0 +1,10 @@
+#!/bin/sh
+# Prints the hotter of CPU (k10temp Tctl) and NVIDIA GPU temperature in °C.
+# Used by Lian Li Linux as the sensor for the exhaust fan curve.
+cpu=0
+for d in /sys/class/hwmon/hwmon*; do
+  [ "$(cat "$d/name" 2>/dev/null)" = k10temp ] && cpu=$(( $(cat "$d/temp1_input") / 1000 )) && break
+done
+gpu=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 | cut -d. -f1 | tr -dc 0-9)
+[ -z "$gpu" ] && gpu=0
+[ "$cpu" -gt "$gpu" ] && echo "$cpu" || echo "$gpu"

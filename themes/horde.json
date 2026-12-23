@@ -1,0 +1,824 @@
+{
+  "name": "horde",
+  "description": "WoW Horde: banner-red blades / gold border lines / dim red edge glow, ember-orange blades on bottom fans; AIO ring ember, 8.8\" ring red; slow Strimer Twinkle ember/gold; RAM gold->ember->red; calm HD clips in ~/Pictures/horde/",
+  "lianli": {
+    "rgb_devices": [
+      {
+        "device_id": "hid:0416:8050:10-2.4.2.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.1.2.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.2.1.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-6.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  40,
+                  0
+                ],
+                [
+                  255,
+                  40,
+                  0
+                ],
+                [
+                  255,
+                  40,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "wireless:3c:d1:07:f5:17:e1",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  40,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  40,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  40,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Twinkle",
+              "scope": "All",
+              "speed": 0
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  40,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  40,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ],
+                [
+                  255,
+                  40,
+                  0
+                ],
+                [
+                  255,
+                  110,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Twinkle",
+              "scope": "All",
+              "speed": 0
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:0416:8051:10-2.4.1.3.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  50,
+                  0
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      }
+    ],
+    "lcds": {
+      "hid:1cbe:a068:10-2.4.1.3.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/horde/aio-saurfang-banner.mp4",
+        "orientation": 90.0,
+        "rgb": [
+          154,
+          26,
+          26
+        ],
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a088:10-2.4.2.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/horde/screen-horde-camp.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/horde/fan1-thrall.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/horde/fan2-horde-emblem.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.3": {
+        "type": "image",
+        "path": "/home/fieldju/Pictures/horde/fan7-grommash.png",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.1": {
+        "type": "image",
+        "path": "/home/fieldju/Pictures/horde/fan4-tauren.png",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/horde/fan5-zekhan-troll.mp4",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/horde/fan6-saurfang-firelight.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/horde/fan3-orc-warrior.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.3": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/horde/fan8-orgrimmar.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      }
+    }
+  },
+  "openrgb": {
+    "ram": [
+      "FF6E00",
+      "FF5A00",
+      "FF4600",
+      "FF3200",
+      "FF2200",
+      "FF1700",
+      "FF0B00",
+      "FF0000"
+    ],
+    "motherboard": "off",
+    "gpu": "000000"
+  },
+  "title": "World of Warcraft: Horde",
+  "tagline": "Lok-tar ogar! Banner red, ember and gold"
+}

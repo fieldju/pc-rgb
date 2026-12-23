@@ -1,0 +1,799 @@
+{
+  "name": "synthwave",
+  "description": "Synthwave: hot pink, violet and sunset orange; palm road, pink moon, Mustang, DeLorean, Miami; AIO ring pink, 8.8\" violet; slow Tide Strimer; HD loops in ~/Pictures/synthwave/",
+  "lianli": {
+    "rgb_devices": [
+      {
+        "device_id": "hid:0416:8050:10-2.4.2.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.1.2.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  255,
+                  60,
+                  10
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.2.1.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-6.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 4,
+              "colors": [
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  60,
+                  10
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  60,
+                  10
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "wireless:3c:d1:07:f5:17:e1",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  60,
+                  10
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  60,
+                  10
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Tide",
+              "scope": "All",
+              "speed": 1
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  60,
+                  10
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ],
+                [
+                  255,
+                  60,
+                  10
+                ],
+                [
+                  255,
+                  0,
+                  110
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Tide",
+              "scope": "All",
+              "speed": 1
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:0416:8051:10-2.4.1.3.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  110
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      }
+    ],
+    "lcds": {
+      "hid:1cbe:a068:10-2.4.1.3.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/aio-palm-road.mp4",
+        "orientation": 90.0,
+        "rgb": [
+          154,
+          26,
+          26
+        ],
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a088:10-2.4.2.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/screen-pink-moon.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/fan1-cassette-dash.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/fan2-ocean-sun.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.3": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/fan3-mustang.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/fan4-miami.mp4",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/fan5-palm-badge.mp4",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/fan6-delorean.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/fan7-neon-canyon.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.3": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/synthwave/fan8-neon-lake.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      }
+    }
+  },
+  "openrgb": {
+    "ram": [
+      "FF3C0A",
+      "FF3C0A",
+      "FF006E",
+      "FF006E",
+      "FF006E",
+      "8C00FF",
+      "8C00FF",
+      "8C00FF"
+    ],
+    "motherboard": "off",
+    "gpu": "000000"
+  },
+  "title": "Synthwave",
+  "tagline": "Neon sunsets, palm roads and a DeLorean"
+}

@@ -1,0 +1,799 @@
+{
+  "name": "dandadan",
+  "description": "Dan Da Dan: curse red vs psychic teal, blades follow each fan screen (Okarun/couple/Granny red, Momo/Serpo/UFO/Seiko teal, Evil Eye purple), opposing borders, dim edge; AIO ring red, 8.8\" teal; slow Strimer red/teal; RAM half red half teal; 4K opening clips in ~/Pictures/dandadan/",
+  "lianli": {
+    "rgb_devices": [
+      {
+        "device_id": "hid:0416:8050:10-2.4.2.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.1.2.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-2.4.2.1.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          }
+        ]
+      },
+      {
+        "device_id": "hid:43a8:0104:10-6.4",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Outer",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Inner",
+              "speed": 2
+            },
+            "flip": false
+          },
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "Center",
+              "speed": 2
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 1
+          },
+          {
+            "effect": {
+              "brightness": 1,
+              "colors": [
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  140,
+                  0,
+                  255
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 2
+          }
+        ]
+      },
+      {
+        "device_id": "wireless:3c:d1:07:f5:17:e1",
+        "mb_rgb_sync": false,
+        "regions": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Tide",
+              "scope": "All",
+              "speed": 0
+            },
+            "flip": false
+          }
+        ],
+        "zones": [
+          {
+            "effect": {
+              "brightness": 2,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ],
+                [
+                  255,
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  240,
+                  180
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Tide",
+              "scope": "All",
+              "speed": 0
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      },
+      {
+        "device_id": "hid:0416:8051:10-2.4.1.3.2.3",
+        "mb_rgb_sync": false,
+        "zones": [
+          {
+            "effect": {
+              "brightness": 3,
+              "colors": [
+                [
+                  255,
+                  0,
+                  20
+                ]
+              ],
+              "direction": "Clockwise",
+              "disabled": false,
+              "mode": "Static",
+              "scope": "All",
+              "speed": 2
+            },
+            "swap_lr": false,
+            "swap_tb": false,
+            "zone_index": 0
+          }
+        ]
+      }
+    ],
+    "lcds": {
+      "hid:1cbe:a068:10-2.4.1.3.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/dandadan/aio-op-dance.mp4",
+        "orientation": 90.0,
+        "rgb": [
+          154,
+          26,
+          26
+        ],
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a088:10-2.4.2.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/dandadan/screen-aira-cat-jiji.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/dandadan/fan1-okarun-turbo.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/dandadan/fan2-momo-okarun.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.1.2.3": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/dandadan/fan3-momo-psychic.mp4",
+        "orientation": 180.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/dandadan/fan4-turbo-granny.mp4",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-2.4.2.1.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/dandadan/fan5-serpo.mp4",
+        "orientation": 0.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.1": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/dandadan/fan6-ufo-cow.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.2": {
+        "type": "video",
+        "path": "/home/fieldju/Pictures/dandadan/fan7-seiko.mp4",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      },
+      "hid:1cbe:a019:10-6.3": {
+        "type": "image",
+        "path": "/home/fieldju/Pictures/dandadan/fan8-evil-eye.png",
+        "orientation": 90.0,
+        "rgb": null,
+        "fps": null,
+        "framing": {
+          "fit": "cover",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "zoom": 1.0
+        }
+      }
+    }
+  },
+  "openrgb": {
+    "ram": [
+      "FF0014",
+      "FF0014",
+      "FF0014",
+      "FF0014",
+      "00F0B4",
+      "00F0B4",
+      "00F0B4",
+      "00F0B4"
+    ],
+    "motherboard": "off",
+    "gpu": "000000"
+  },
+  "title": "Dan Da Dan",
+  "tagline": "Curse red against psychic teal, with the opening dance"
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Apply the active rgb-theme's OpenRGB colors (RAM, motherboard, GPU)
+After=graphical-session.target
+StartLimitIntervalSec=300
+StartLimitBurst=6
+
+[Service]
+Type=oneshot
+# At login the per-session access to /dev/i2c-* (udev "uaccess") can lag behind this service; wait for it.
+ExecStartPre=/bin/sh -c 'for i in $(seq 120); do [ -r /dev/i2c-1 ] && [ -w /dev/i2c-1 ] && exit 0; sleep 0.5; done; echo "no access to /dev/i2c-1" >&2; exit 1'
+# Colors come from the active theme: rgb-theme current / ~/.config/rgb-themes (skill: ~/.claude/skills/rgb-themes)
+ExecStart=%h/.local/bin/rgb-theme openrgb
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=180
+
+[Install]
+WantedBy=default.target
