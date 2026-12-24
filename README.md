@@ -13,6 +13,7 @@ and lets Claude build new ones.
 | `skill/rgb-themes/scripts/lianli_ipc.py` | small client for the daemon's socket | ours |
 | `skill/rgb-themes/scripts/lcd_reboot.py` | un-freezes hung fan screens over USB | ours |
 | `studio/` | RGB Studio: local web app (127.0.0.1:7777) to browse, edit, try and generate themes | ours |
+| peer review | every new theme is critiqued by two sub-agents, a lighting designer and a fan of the subject, before it is finished (see the skill's "Peer review" section) | ours |
 | `systemd/` | `ram-rgb.service` (RAM colors at login), `rgb-studio.service` | ours |
 | `bin/case-max-temp` | sensor script for the exhaust fan curve | ours |
 | `themes/` | the 11 theme files (no media) | ours |

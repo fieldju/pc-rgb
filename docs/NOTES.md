@@ -40,3 +40,10 @@ Things that cost time. The skill's SKILL.md has the full list; these are the one
 - Sizes: fans 400x400, AIO 2288x1080, wide screen 1920x480. H.264 mp4, crf 13, 24 fps.
 - Calm motion reads best: mean frame difference 0-4, no cuts, no jump at the loop
   (`studio/tools/clip.py sheet` scores all three). Pale pastels look white on LEDs.
+
+## Peer review of new themes
+- One agent alone tends to make a generic theme. Two independent sub-agents review every draft: a senior
+  lighting/motion designer and a devoted fan of the exact subject (a gamer for a game). They get the palette,
+  the picture lineup and the contact sheet, may not change anything, and return numbered fixes.
+- The fan wins on what is shown, the designer wins on how it is lit. One round of fixes.
+- The brief is in the skill's SKILL.md ("Peer review"); RGB Studio's theme maker runs the same step inside its sandbox.

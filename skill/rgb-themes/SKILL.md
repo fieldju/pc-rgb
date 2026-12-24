@@ -25,10 +25,31 @@ Theme files: `~/.config/rgb-themes/themes/NAME.json`. Active name: `~/.config/rg
 2. Start from the closest existing theme: `rgb-theme show vaporwave`. Copy it to the new name.
 3. Edit colors/effects/GIF paths (layout below). For each RGB device check allowed modes with `GetRgbCapabilities` (`supported_modes`, `supported_scopes`, `zones`); modes differ per device.
 4. GIFs: put them in `~/Pictures/<theme>/`. Fit to the panel (sizes below); `ffmpeg` is installed (e.g. `ffmpeg -i in.gif -vf "scale=400:400:force_original_aspect_ratio=increase,crop=400:400" out.gif`). Look at a frame before using it. Prefer loops under ~10 MB.
-5. `rgb-theme apply NAME`, ask the user how it looks on the real hardware, iterate. Once happy: `rgb-theme save NAME -d "..."` (captures exactly what is live, including tweaks made directly through the daemon).
-6. To go back: `rgb-theme apply <previous>`.
+5. **Peer review the draft** (section below) and make one round of fixes. Do this for every new theme and every big rework, before the user sees it.
+6. `rgb-theme apply NAME`, ask the user how it looks on the real hardware, iterate. Once happy: `rgb-theme save NAME -d "..."` (captures exactly what is live, including tweaks made directly through the daemon).
+7. To go back: `rgb-theme apply <previous>`.
 
 Quick preview of a single change without editing a file: `GetConfig` → modify → `SetConfig {"config": cfg}`, then `rgb-theme save` if keeping it. Always edit the full config; never `SetLcdMedia` (see gotchas).
+
+## Peer review (designer + fan)
+
+The user's question for every theme: **do the colors and pictures really speak true to the game / show / emotion?** A draft made by one agent tends to come out generic ("red gamer PC"), so two independent reviewers look at it before it is called done (user asked for this 2026-12-14; it reshaped `horde` and `dandadan`).
+
+1. Make a contact sheet of the 10 clips (`python3 ~/rgb-studio/tools/clip.py sheet DIR OUT.png`), and keep any sheets of alternative shots you made while picking.
+2. Start two sub-agents **in the same message** so they run side by side and don't see each other's answer:
+   - **Designer**: "a senior lighting and motion designer (color theory, stage lighting, physical RGB LED installations, small-display motion design)". Judges palette, contrast between the three fan regions, how the colors sit next to the pictures, crops, motion, loops, repeats.
+   - **Fan**: a devoted, opinionated fan of this exact subject, written specifically (for Horde: "a Horde-for-life WoW player since vanilla who knows the lore deeply"). For a game use a gamer; for a show, a viewer who knows every season; for a child's theme, the child it is for. Judges whether it is authentic, on-lore, instantly recognisable, and what iconic thing is missing.
+3. Give both the same brief; they know nothing else:
+   - the owner's question above, and "be candid: if something is wrong, say so and give the replacement";
+   - **review only**: no file edits, no `rgb-theme`, no daemon calls;
+   - the hardware in plain words (8 fans in 3 groups, each with blades / border lines / edge glow and a 400x400 screen; pump screen 2288x1080 with a ring; wide screen 1920x480 with a ring; light cable; 2 memory sticks of 8 lights; board and GPU stay off);
+   - LED facts: they emit light, so no black, brown or metal; dark colors are just dim; pale pastels look white; orange drifts to yellow when green is too high;
+   - the draft palette as RGB per part, the effect per part, and which picture is on which screen;
+   - absolute paths of the contact sheet(s) to look at with Read (they may sample pixel colors with ffmpeg / PIL, printing only);
+   - the house rules (calm motion 0-4, no flashing, no cuts, sharp real sources, no text or watermarks) and which other themes exist, so this one stays distinct;
+   - ask for: a verdict, then a numbered list of concrete changes (exact RGB values, which screen gets which shot instead), most important first.
+4. Decide: apply what both agree on and anything that fixes a real mistake; where they disagree, the fan wins on what is shown and the designer wins on how it is lit. Re-cut clips and re-check the sheet yourself. One round only, unless a reviewer found something broken.
+5. Tell the user in two or three lines what the reviewers changed.
 
 ## Theme file layout
 
@@ -86,7 +107,7 @@ Current themes: `horde` — WoW: red (255,0,0) blades, ember (255,40,0) blades o
 - `~/.config/rgb-themes/fan-map.json`: which LCD (`lcd`) and which color index (`led`) sits at each place. Radiator LCD order is REVERSED: user saw fan3's picture at the top, so .1 = bottom, .3 = top. Its color order is assumed to match; rear and bottom are unverified until `verified_at` is set by the app's "Check fan positions".
 - Themes may have `title` and `tagline` (shown in the app). Clip tool: `~/rgb-studio/tools/clip.py` (make + contact sheet with motion scores).
 - Fan drawing in `static/case.js` was measured from product photos of the UNI FAN SL-INF LCD FLEX 120.
-- The app's "Make a new one" runs `claude -p` in a bubblewrap sandbox that can only write to `~/rgb-studio/staging/<name>`.
+- The app's "Make a new one" runs `claude -p` in a bubblewrap sandbox that can only write to `~/rgb-studio/staging/<name>`. It may start sub-agents and runs the peer review above before it finishes (added 2026-12-24).
 
 ## Everett's PC (set up 2026-12-19)
 

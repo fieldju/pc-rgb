@@ -648,7 +648,13 @@ Quality rules:
   3 / 4 / 1-2. Static takes one color per fan, so match each fan to its picture. Set zones consistently with regions, plus the two
   rings, the Strimer (6 colors, Tide or Twinkle, speed 0-1) and 8 RAM colors. Pale pastels look white on LEDs.
 
-Finish with two friendly sentences about the theme for someone who doesn't care about the technical side."""
+Peer review (required, once, after the 10 clips and theme.json exist and the contact sheet looks right to you): follow
+"Peer review (designer + fan)" in SKILL.md. Start the two reviewers with the Agent tool in one message: a senior lighting and
+motion designer, and a devoted fan of exactly what was asked for. They only read and report; they change nothing. Then make
+one round of fixes (colors, crops, different shots), re-cut what changed and check the sheet again. Never apply the theme.
+
+Finish with two friendly sentences about the theme for someone who doesn't care about the technical side, then one sentence
+on what the reviewers made you change."""
 
 
 def save_ai():
@@ -726,7 +732,7 @@ def run_ai(name, prompt):
         base = next(THEMES.glob("*.json"))
     text = GEN_PROMPT.format(skill=SKILL, prompt=prompt, name=name, stage=stage, base=base, tools=HERE / "tools", mapping="; ".join(where) + ".")
     cmd = sandbox(stage) + ["claude", "-p", text, "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
-                            "--allowedTools", "Bash", "Read", "Write", "Edit", "WebSearch", "WebFetch"]
+                            "--allowedTools", "Bash", "Read", "Write", "Edit", "WebSearch", "WebFetch", "Agent", "Task"]
     try:
         with open(JOBS_DIR / f"{ai['id']}.jsonl", "w") as log:
             ai_proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
@@ -736,16 +742,26 @@ def run_ai(name, prompt):
                     ev = json.loads(line)
                 except ValueError:
                     continue
+                if ev.get("parent_tool_use_id"):
+                    continue  # a reviewer's own steps
                 if ev.get("type") == "assistant":
+                    asked = False
                     for c in ev.get("message", {}).get("content", []):
                         if c.get("type") == "tool_use" and c.get("input", {}).get("description"):
                             ai["detail"] = c["input"]["description"][:120]
+                        if c.get("type") == "tool_use" and c.get("name") in ("Agent", "Task"):
+                            asked = True
                     done = len(list((stage / "media").glob("*-*.*")))
                     ai["stage"] = f"Cutting clips ({min(done, 10)} of 10)" if done else "Finding pictures and videos"
                     if (stage / "theme.json").exists() and done >= 10:
                         ai["stage"] = "Checking how it looks"
+                    if asked:
+                        ai["reviewed"] = True
+                        ai["stage"] = "A designer and a fan are reviewing it"
+                    elif ai.get("reviewed"):
+                        ai["stage"] = "Making the changes the reviewers asked for"
                 elif ev.get("type") == "result":
-                    ai["summary"] = ev.get("result", "")[:600]
+                    ai["summary"] = ev.get("result", "")[:900]
                     ai["failed_turn"] = bool(ev.get("is_error"))
         ai_proc.wait()
         if ai["status"] == "cancelled":
@@ -779,7 +795,7 @@ def ai_start(body: dict):
     while (THEMES / f"{name}.json").exists():
         name, n = f"{stem}-{n}", n + 1
     ai.clear()
-    ai.update(id=uuid.uuid4().hex[:10], name=name, prompt=prompt, status="running", stage="Getting started", started=time.time())
+    ai.update(id=uuid.uuid4().hex[:10], name=name, prompt=prompt, status="running", stage="Getting started", started=time.time(), reviewed=False)
     save_ai()
     threading.Thread(target=run_ai, args=(name, prompt), daemon=True).start()
     return ai

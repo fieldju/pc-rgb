@@ -209,11 +209,11 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       <tr><td><a href="https://github.com/sgtaziz/lian-li-linux">lianli-linux</a> (AUR)</td><td>Daemon and GUI for Lian Li fans, AIO, screens and Strimer. Plays video on the LCDs, stores RGB effects, runs fan curves.</td><td><span class="tag oss">open source</span></td></tr>
       <tr><td><a href="https://openrgb.org">OpenRGB</a></td><td>Sets the two memory sticks, turns the motherboard lights off, keeps the GPU logo dark.</td><td><span class="tag oss">open source</span></td></tr>
       <tr><td>ffmpeg, yt-dlp, bubblewrap, pyusb, FastAPI</td><td>Cut clips, fetch source video, sandbox the theme maker, raw USB, serve the app.</td><td><span class="tag oss">open source</span></td></tr>
-      <tr><td><code>rgb-themes</code> skill</td><td>What Claude reads before touching lights: hardware map, theme workflow, file layout, every gotcha we hit.</td><td><span class="tag ours">ours</span></td></tr>
+      <tr><td><code>rgb-themes</code> skill</td><td>What Claude reads before touching lights: hardware map, theme workflow, the peer review brief, file layout, every gotcha we hit.</td><td><span class="tag ours">ours</span></td></tr>
       <tr><td><code>rgb-theme</code></td><td>300-line Python CLI. Saves the live state as a theme and applies themes across both back ends.</td><td><span class="tag ours">ours</span></td></tr>
       <tr><td><code>lianli_ipc.py</code></td><td>60-line client for the daemon's socket. Wraps writes in the guard the daemon demands.</td><td><span class="tag ours">ours</span></td></tr>
       <tr><td><code>lcd_reboot.py</code></td><td>Sends the vendor reboot command to fan screens that froze.</td><td><span class="tag ours">ours</span></td></tr>
-      <tr><td>RGB Studio</td><td>Local web app: gallery, drawing of the case, per-part editor, try before saving, fan position check, AI theme maker.</td><td><span class="tag ours">ours</span></td></tr>
+      <tr><td>RGB Studio</td><td>Local web app: gallery, drawing of the case, per-part editor, try before saving, fan position check, AI theme maker with designer and fan review.</td><td><span class="tag ours">ours</span></td></tr>
       <tr><td><code>ram-rgb.service</code>, <code>rgb-studio.service</code></td><td>Re-apply memory colors at login; keep the app running.</td><td><span class="tag ours">ours</span></td></tr>
       <tr><td><code>case-max-temp</code></td><td>Prints the hotter of CPU and GPU, as a sensor for the exhaust fan curve.</td><td><span class="tag ours">ours</span></td></tr>
     </tbody>
@@ -335,13 +335,13 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   </div>
   <figure>
     <div class="scroll">
-    <svg viewBox="0 0 920 290" role="img" aria-label="Theme maker flow: RGB Studio starts Claude inside a bubblewrap sandbox that can only write to a staging folder. A checker then validates the draft and installs it as a theme. The sandbox has no access to the daemon socket, keys or the app's write API.">
+    <svg viewBox="0 0 920 330" role="img" aria-label="Theme maker flow: RGB Studio starts Claude inside a bubblewrap sandbox that can only write to a staging folder. Inside it, two reviewer sub-agents, a designer and a fan, critique the draft. A checker then validates the draft and installs it as a theme. The sandbox has no access to the daemon socket, keys or the app's write API.">
       <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
       <rect class="b-ours" x="20" y="60" width="150" height="80" rx="8"/>
       <text class="t-b" x="95" y="94" text-anchor="middle">RGB Studio</text>
       <text class="t-s" x="95" y="114" text-anchor="middle">"Make a new one"</text>
       <line class="ln" x1="170" y1="100" x2="216" y2="100" marker-end="url(#ar2)"/>
-      <rect class="blocked" x="220" y="20" width="330" height="160" rx="10"/>
+      <rect class="blocked" x="220" y="20" width="330" height="200" rx="10"/>
       <text class="t-s" x="232" y="38">bubblewrap sandbox: system read-only</text>
       <rect class="b-oss" x="236" y="60" width="130" height="80" rx="8"/>
       <text class="t-b" x="301" y="94" text-anchor="middle">claude -p</text>
@@ -351,7 +351,13 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       <text class="t-b" x="468" y="88" text-anchor="middle">staging/NAME/</text>
       <text class="t-s" x="468" y="108" text-anchor="middle">10 clips + theme.json</text>
       <text class="t-s" x="468" y="124" text-anchor="middle">only writable place</text>
-      <text class="t-s" x="301" y="164" text-anchor="middle">yt-dlp · clip.py · web search</text>
+      <text class="t-s" x="468" y="160" text-anchor="middle">yt-dlp · clip.py · web</text>
+      <line class="ln" x1="267" y1="140" x2="267" y2="168" marker-end="url(#ar2)" marker-start="url(#ar2)"/>
+      <line class="ln" x1="335" y1="140" x2="335" y2="168" marker-end="url(#ar2)" marker-start="url(#ar2)"/>
+      <rect class="b-ours" x="236" y="172" width="62" height="34" rx="6"/><text class="t-b" x="267" y="194" text-anchor="middle">Designer</text>
+      <rect class="b-ours" x="304" y="172" width="62" height="34" rx="6"/><text class="t-b" x="335" y="194" text-anchor="middle">Fan</text>
+      <text class="t-s" x="378" y="186">reviewers: read the contact</text>
+      <text class="t-s" x="378" y="201">sheet, change nothing</text>
       <line class="ln" x1="550" y1="100" x2="596" y2="100" marker-end="url(#ar2)"/>
       <rect class="b-ours" x="600" y="60" width="140" height="80" rx="8"/>
       <text class="t-b" x="670" y="88" text-anchor="middle">install_draft</text>
@@ -361,14 +367,36 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       <rect class="b-data" x="780" y="60" width="120" height="80" rx="8"/>
       <text class="t-b" x="840" y="94" text-anchor="middle">New theme</text>
       <text class="t-s" x="840" y="114" text-anchor="middle">+ ~/Pictures/NAME</text>
-      <text class="t-b" x="220" y="220">Hidden from the sandbox</text>
-      <text class="t-s" x="220" y="242">the daemon's socket and systemctl · ssh, gpg, gh, AWS and browser profiles · shell history</text>
-      <text class="t-s" x="220" y="262">and RGB Studio refuses any write request that comes from inside it</text>
+      <text class="t-b" x="220" y="258">Hidden from the sandbox</text>
+      <text class="t-s" x="220" y="280">the daemon's socket and systemctl · ssh, gpg, gh, AWS and browser profiles · shell history</text>
+      <text class="t-s" x="220" y="300">and RGB Studio refuses any write request that comes from inside it</text>
     </svg>
     </div>
-    <figcaption>Type "make me a World of Warcraft druid theme" and a headless Claude finds footage, cuts ten calm loops, picks colors and writes a draft. It can never touch the lights itself. Only after the draft passes the checks does it show up in the gallery, where a person chooses to apply it.</figcaption>
+    <figcaption>Type "make me a World of Warcraft druid theme" and a headless Claude finds footage, cuts ten calm loops, picks colors, writes a draft, has two reviewers critique it and makes one round of fixes. It can never touch the lights itself. Only after the draft passes the checks does it show up in the gallery, where a person chooses to apply it.</figcaption>
   </figure>
   <p>The clip tool it uses, <code>clip.py</code>, crops and scales to each panel, builds seamless loops (crossfade or ping-pong), and makes a contact sheet with three scores per clip: average motion, peak motion and the jump at the loop point. The house rule is calm screens: motion 0 to 4, no cuts, no flashing.</p>
+</section>
+
+<section>
+  <h2>Peer review: a designer and a fan</h2>
+  <p>A theme made by one agent tends to come out generic, a "red gamer PC" instead of the Horde. So every new theme, whether made in a Claude Code session or by RGB Studio's theme maker, gets two independent reviewers before it is called done. They run side by side and do not see each other's answer.</p>
+  <div class="two">
+    <div>
+      <h3>The designer</h3>
+      <p>A senior lighting and motion designer. Judges the palette, the contrast between blades, border lines and edge glow, how the lights sit next to the pictures, crops, motion and loops.</p>
+    </div>
+    <div>
+      <h3>The fan</h3>
+      <p>Someone devoted to that exact subject: a Horde-for-life player for the Horde theme, a viewer who knows every season for a show. Judges whether it is authentic, on-lore and instantly recognisable, and what iconic thing is missing.</p>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><span><b>Same brief for both.</b> The owner's question (do the colors and pictures speak true to the subject?), the hardware in plain words, what LEDs cannot show (black, brown, metal, pale pastels), the draft palette as RGB per part, which picture is on which screen, and the contact sheet to look at.</span></li>
+    <li><span><b>Review only.</b> They may read and sample pixel colors. They may not edit files or touch the lights.</span></li>
+    <li><span><b>Concrete answers.</b> A verdict, then numbered changes with exact RGB values and replacement shots.</span></li>
+    <li><span><b>One round of fixes.</b> What both agree on goes in. Where they disagree, the fan wins on what is shown and the designer wins on how it is lit.</span></li>
+  </ol>
+  <p>The brief lives in the skill under "Peer review", so Claude follows it in a terminal session and the sandboxed theme maker follows it too. In the app the progress line reads "A designer and a fan are reviewing it".</p>
 </section>
 
 <section>
@@ -471,7 +499,7 @@ then adapt the skill, rgb-theme and RGB Studio to this PC's hardware.</code></pr
   <p class="muted">Media is not in the repo. The clips are large and mostly cut from shows and games, so each PC builds its own.</p>
 </section>
 
-<footer>Written 23 December 2026 from the live configuration of the desktop. Versions: lianli-linux 1.4.0, OpenRGB 1.1.</footer>
+<footer>Written 23 December 2026, peer review added 24 December, from the live configuration of the desktop. Versions: lianli-linux 1.4.0, OpenRGB 1.1.</footer>
 </main>
 <script>
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
